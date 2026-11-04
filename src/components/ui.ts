@@ -13,7 +13,7 @@ export const OPT =
 
 /** Quantity stepper: [ - ] 1 [ + ] */
 export const QTY = 'inline-flex items-center rounded-full border-[1.5px] border-[var(--line-strong)]';
-export const QTY_BTN = 'size-[42px] cursor-pointer rounded-full border-0 bg-transparent text-[1.3rem]';
+export const QTY_BTN = 'size-11 cursor-pointer rounded-full border-0 bg-transparent text-[1.3rem]';
 export const QTY_OUT = 'min-w-7 text-center font-bold';
 
 /** Money figures: bold, with digits that line up. */
