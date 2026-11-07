@@ -6,6 +6,7 @@ import { DEFAULT_STORY } from '@/lib/about-story';
 import { formatGHS } from '@/lib/money';
 import { formatLocalDateTime } from '@/lib/time';
 import { Marquee } from '@/components/shop/Marquee';
+import { StepTile } from '@/components/shop/StepTile';
 import type { ClientMenuItem } from '@/components/shop/types';
 
 export const dynamic = 'force-dynamic';
@@ -13,9 +14,29 @@ export const dynamic = 'force-dynamic';
 const KICKER = 'text-[0.78rem] font-extrabold uppercase tracking-[0.14em] text-charcoal';
 const VISIT_ICO = 'grid size-10 flex-none place-items-center rounded-full bg-sage text-white';
 
-function StepCard({ n, title, href, footer, highlight, children }: { n: number; title: string; href?: string; footer: string; highlight: boolean; children: React.ReactNode }) {
+/** "How ordering works" photos: only owner-approved shots (never the ones listed in src/lib/brand-photos.ts). */
+const HOW_PHOTOS = [
+  { src: '/brand/tuna-sandwich.jpg', alt: 'A creamy tuna sandwich' },
+  { src: '/brand/snack-box.jpg', alt: 'A snack box from the menu' },
+];
+/**
+ * Checkerboard placement. Source order is the phone order (each step card, then its photo).
+ * Tablet, 2 columns:  1 P / P 2 / 3 P / P 4.   Desktop, 4 columns:  1 P 2 P / P 3 P 4.
+ */
+const HOW_POS = {
+  s1: 'min-[641px]:max-[1000px]:col-start-1 min-[641px]:max-[1000px]:row-start-1 min-[1001px]:col-start-1 min-[1001px]:row-start-1',
+  p1: 'min-[641px]:max-[1000px]:col-start-2 min-[641px]:max-[1000px]:row-start-1 min-[1001px]:col-start-2 min-[1001px]:row-start-1',
+  s2: 'min-[641px]:max-[1000px]:col-start-2 min-[641px]:max-[1000px]:row-start-2 min-[1001px]:col-start-3 min-[1001px]:row-start-1',
+  p2: 'min-[641px]:max-[1000px]:col-start-1 min-[641px]:max-[1000px]:row-start-2 min-[1001px]:col-start-4 min-[1001px]:row-start-1',
+  s3: 'min-[641px]:max-[1000px]:col-start-1 min-[641px]:max-[1000px]:row-start-3 min-[1001px]:col-start-2 min-[1001px]:row-start-2',
+  p3: 'min-[641px]:max-[1000px]:col-start-2 min-[641px]:max-[1000px]:row-start-3 min-[1001px]:col-start-1 min-[1001px]:row-start-2',
+  s4: 'min-[641px]:max-[1000px]:col-start-2 min-[641px]:max-[1000px]:row-start-4 min-[1001px]:col-start-4 min-[1001px]:row-start-2',
+  p4: 'min-[641px]:max-[1000px]:col-start-1 min-[641px]:max-[1000px]:row-start-4 min-[1001px]:col-start-3 min-[1001px]:row-start-2',
+};
+
+function StepCard({ n, title, href, footer, highlight, className = '', children }: { n: number; title: string; href?: string; footer: string; highlight: boolean; className?: string; children: React.ReactNode }) {
   return (
-    <article className={`group flex flex-col px-7 pb-6 pt-7 text-white transition-colors duration-[250ms] motion-reduce:transition-none ${highlight ? 'bg-sage' : 'bg-charcoal hover:bg-sage'}`}>
+    <article className={`group flex flex-col px-7 pb-6 pt-7 text-white transition-colors duration-[250ms] motion-reduce:transition-none ${highlight ? 'bg-sage' : 'bg-charcoal hover:bg-sage'} ${className}`}>
       <div className="mb-7 flex items-center justify-between">
         <span className={`text-[0.8rem] font-extrabold uppercase tracking-[0.16em] ${highlight ? 'text-white' : 'text-on-dark-muted group-hover:text-white'}`}>Step {String(n).padStart(2, '0')}</span>
         <span className="flex gap-1.5" aria-hidden="true">
@@ -227,18 +248,30 @@ export default async function Home() {
         <div className="mx-auto w-full max-w-[var(--maxw)] px-[var(--gutter)]">
           <h2 id="how-title" className="mb-6">How ordering works</h2>
           <div className="grid auto-rows-[minmax(300px,auto)] grid-cols-4 gap-px overflow-hidden rounded-[var(--r-lg)] border border-[rgba(41,45,41,0.5)] bg-[rgba(255,255,255,0.16)] max-[1000px]:grid-cols-2 max-[640px]:grid-cols-1">
-            <StepCard n={1} title="Pick your food" href="/menu" footer="No account needed" highlight={false}>
+            <StepCard n={1} title="Pick your food" href="/menu" footer="No account needed" highlight={false} className={HOW_POS.s1}>
               Choose sizes, sides and extras. You don’t need an account.
             </StepCard>
-            <StepCard n={2} title="Choose pickup or delivery" href="/menu" footer="Pickup or delivery" highlight={false}>
+            <div className={`grid ${HOW_POS.p1}`}>
+              <StepTile images={HOW_PHOTOS} label="Food photos" start={0} />
+            </div>
+            <StepCard n={2} title="Choose pickup or delivery" href="/menu" footer="Pickup or delivery" highlight={false} className={HOW_POS.s2}>
               Pick a pickup time, or share your location so we can confirm we deliver to you.
             </StepCard>
-            <StepCard n={3} title="Pay securely" footer="Secure payment" highlight>
+            <div className={`grid ${HOW_POS.p2}`}>
+              <StepTile images={HOW_PHOTOS} label="Food photos" start={1} wideStart={0} />
+            </div>
+            <StepCard n={3} title="Pay securely" footer="Secure payment" highlight className={HOW_POS.s3}>
               {sf.ordering.onlinePayments ? 'Mobile Money or card through our payment provider.' : ''}{sf.ordering.cashOnPickup || sf.ordering.cashOnDelivery ? ' Cash is accepted where shown at checkout.' : ''}
             </StepCard>
-            <StepCard n={4} title="Track it live" href="/track" footer="Live tracking" highlight={false}>
+            <div className={`grid ${HOW_POS.p3}`}>
+              <StepTile images={HOW_PHOTOS} label="Food photos" start={0} wideStart={1} />
+            </div>
+            <StepCard n={4} title="Track it live" href="/track" footer="Live tracking" highlight={false} className={HOW_POS.s4}>
               Your tracking page updates as the kitchen cooks and your food heads out.
             </StepCard>
+            <div className={`grid ${HOW_POS.p4}`}>
+              <StepTile images={HOW_PHOTOS} label="Food photos" start={1} />
+            </div>
           </div>
         </div>
       </section>

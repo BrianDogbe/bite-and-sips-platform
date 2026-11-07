@@ -38,6 +38,8 @@ const paths: Record<string, string> = {
   trend: 'M23 6l-9.5 9.5-5-5L1 18m16-12h6v6',
   download: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4m4-5 5 5 5-5m-5 5V3',
   user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-8 9a8 8 0 0 1 16 0',
+  play: 'M7 4.5v15L19 12Z',
+  pause: 'M8 5v14M16 5v14',
 };
 
 export type IconName = keyof typeof paths;
