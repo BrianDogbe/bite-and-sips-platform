@@ -38,7 +38,7 @@ export default async function DispatchPage() {
             <h2>Rider cash to collect <span className={C_DSP_COUNT}>{owing.length}</span></h2>
           </div>
           <p className="muted small" style={{ margin: 0 }}>Cash riders have collected from customers and not yet handed in. Record it when you receive it.</p>
-          <ul className="list-none m-0 p-0 grid [gap:10px] [&_li]:flex [&_li]:flex-wrap [&_li]:items-center [&_li]:justify-between [&_li]:[gap:12px] [&_li]:[padding:12px_14px] [&_li]:[background:var(--ivory-2)] [&_li]:[border:1px_solid_var(--line)] [&_li]:[border-radius:12px] [&_li_>_div:first-child]:grid [&_li_>_div:first-child]:[gap:2px]">
+          <ul className="list-none m-0 p-0 grid [gap:10px] [&_li]:flex [&_li]:flex-wrap [&_li]:items-center [&_li]:justify-between [&_li]:[gap:12px] [&_li]:[padding:12px_14px] [&_li]:[background:var(--oat)] [&_li]:[border:1px_solid_var(--line)] [&_li]:[border-radius:12px] [&_li_>_div:first-child]:grid [&_li_>_div:first-child]:[gap:2px]">
             {owing.map((r) => (
               <li key={r.riderUserId}>
                 <div>

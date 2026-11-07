@@ -305,9 +305,9 @@ export function ItemEditor({ categories, item }: { categories: { id: number; nam
             ) : (
               <p className="m-0 [padding:36px_20px] text-center [color:var(--muted)] [border:1.5px_dashed_var(--line-strong)] [border-radius:12px] [background:var(--ivory)] [font-size:0.92rem]">No photo. The menu shows a simple placeholder instead.</p>
             )}
-            <label className={`flex items-center [gap:16px] [padding:16px_18px] [border:1.5px_dashed_var(--line-strong)] [border-radius:12px] [background:#fff] cursor-pointer hover:[border-color:var(--espresso)] hover:[background:var(--ivory)] focus-within:[border-color:var(--espresso)] focus-within:[background:var(--ivory)] [&.busy]:[opacity:0.7] [&.busy]:[cursor:progress]${uploading ? ' busy' : ''}`}>
+            <label className={`flex items-center [gap:16px] [padding:16px_18px] [border:1.5px_dashed_var(--line-strong)] [border-radius:12px] [background:#fff] cursor-pointer hover:[border-color:var(--sage)] hover:[background:var(--ivory)] focus-within:[border-color:var(--sage)] focus-within:[background:var(--ivory)] [&.busy]:[opacity:0.7] [&.busy]:[cursor:progress]${uploading ? ' busy' : ''}`}>
               <input type="file" className="sr-only" accept="image/jpeg,image/png,image/webp" onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])} aria-label="Upload photo" disabled={uploading} />
-              <span className="flex-none [width:44px] [height:44px] [border-radius:12px] grid place-items-center [background:var(--sage-tint)] [color:var(--sage-dark)]" aria-hidden="true">
+              <span className="flex-none [width:44px] [height:44px] [border-radius:12px] grid place-items-center [background:var(--sage-tint)] [color:var(--sage-deep)]" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4m14-6-5-5-5 5m5-5v12" /></svg>
               </span>
               <span className="grid [gap:2px]">
@@ -361,7 +361,7 @@ export function ItemEditor({ categories, item }: { categories: { id: number; nam
               <div className={C_SET_LABEL}>Days</div>
               <div className="grid [grid-template-columns:repeat(7,_minmax(0,_1fr))] [gap:8px]">
                 {DAYS.map((d, i) => (
-                  <label key={d} className="relative cursor-pointer [&_input]:absolute [&_input]:[opacity:0] [&_input]:[inset:0] [&_input]:cursor-pointer [&_span]:grid [&_span]:place-items-center [&_span]:[height:42px] [&_span]:[border:1px_solid_var(--line)] [&_span]:[border-radius:10px] [&_span]:[background:#fff] [&_span]:[font-size:0.85rem] [&_span]:font-bold [&_input:checked_+_span]:[background:var(--espresso)] [&_input:checked_+_span]:[border-color:var(--espresso)] [&_input:checked_+_span]:[color:#fff] [&_input:focus-visible_+_span]:[outline:2px_solid_var(--espresso)] [&]:[&_input:focus-visible_+_span]:[outline-offset:2px]">
+                  <label key={d} className="relative cursor-pointer [&_input]:absolute [&_input]:[opacity:0] [&_input]:[inset:0] [&_input]:cursor-pointer [&_span]:grid [&_span]:place-items-center [&_span]:[height:42px] [&_span]:[border:1px_solid_var(--line)] [&_span]:[border-radius:10px] [&_span]:[background:#fff] [&_span]:[font-size:0.85rem] [&_span]:font-bold [&_input:checked_+_span]:[background:var(--sage)] [&_input:checked_+_span]:[border-color:var(--sage)] [&_input:checked_+_span]:[color:#fff] [&_input:focus-visible_+_span]:[outline:2px_solid_var(--charcoal)] [&]:[&_input:focus-visible_+_span]:[outline-offset:2px]">
                     <input type="checkbox" checked={s.availableDays.includes(i)} onChange={(e) => set('availableDays', e.target.checked ? [...s.availableDays, i] : s.availableDays.filter((x) => x !== i))} />
                     <span>{d}</span>
                   </label>

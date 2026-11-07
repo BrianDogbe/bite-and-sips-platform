@@ -50,7 +50,7 @@ export function LineChart({ labels, series, ariaLabel }: { labels: string[]; ser
 }
 
 /** Tiny area trend line for cards. */
-export function Sparkline({ values, color = 'var(--sage-dark)', ariaLabel }: { values: number[]; color?: string; ariaLabel: string }) {
+export function Sparkline({ values, color = 'var(--sage)', ariaLabel }: { values: number[]; color?: string; ariaLabel: string }) {
   const W = 220;
   const H = 56;
   const max = Math.max(1, ...values);

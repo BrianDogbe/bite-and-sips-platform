@@ -5,7 +5,7 @@ import { PageBanner } from '@/components/shop/PageBanner';
 import { getStorefront, getMenuForStorefront, publicZones } from '@/server/storefront';
 import { DEFAULT_STORY, CATEGORY_BLURBS, VALUES, PROCESS } from '@/lib/about-story';
 
-const KICKER = 'text-[0.78rem] font-extrabold uppercase tracking-[0.14em] text-caramel';
+const KICKER = 'text-[0.78rem] font-extrabold uppercase tracking-[0.14em] text-charcoal';
 const H2 = 'mb-[clamp(28px,4vw,48px)] mt-1.5 max-w-[24ch] text-[clamp(1.8rem,3.6vw,2.6rem)]';
 const STORY_P = 'max-w-[62ch] text-[clamp(1.1rem,1.5vw,1.3rem)] leading-[1.7]';
 
@@ -85,7 +85,7 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section className="section border-y border-[var(--border)] bg-ivory-2">
+      <section className="section border-y border-[var(--border)] bg-oat">
         <div className="wrap">
           <p className={KICKER}>What we stand for</p>
           <h2 className={H2}>The way we cook, and the way we serve</h2>
@@ -95,8 +95,8 @@ export default async function AboutPage() {
                 <div className={`relative min-h-[240px] overflow-hidden rounded-2xl max-[860px]:aspect-[16/10] ${i % 2 ? 'order-2 max-[860px]:order-none' : ''}`}>
                   <Image src={VALUE_PHOTOS[i % VALUE_PHOTOS.length].src} alt={VALUE_PHOTOS[i % VALUE_PHOTOS.length].alt} fill sizes="(max-width: 860px) 100vw, 62vw" className="object-cover" />
                 </div>
-                <article className="flex flex-col justify-start rounded-2xl border border-[var(--border)] bg-white p-[clamp(24px,3vw,40px)] shadow-[var(--shadow-1,0_6px_22px_rgba(53,37,31,0.08))]">
-                  <span className="font-[family-name:var(--font-display)] text-[2.2rem] leading-none text-caramel">{String(i + 1).padStart(2, '0')}</span>
+                <article className="flex flex-col justify-start rounded-2xl border border-[var(--border)] bg-white p-[clamp(24px,3vw,40px)] shadow-[var(--shadow-1,0_6px_22px_rgba(41,45,41,0.08))]">
+                  <span className="font-[family-name:var(--font-display)] text-[2.2rem] leading-none text-terracotta">{String(i + 1).padStart(2, '0')}</span>
                   <h3 className="mb-3.5 mt-3 text-[clamp(1.3rem,1.8vw,1.6rem)]">{v.title}</h3>
                   <p className="m-0 text-[1.02rem] leading-[1.65] text-muted">{v.text}</p>
                 </article>
@@ -114,15 +114,15 @@ export default async function AboutPage() {
             {cats.map((c, ci) => {
               const photo = MAKE_PHOTOS[c.name.trim().toLowerCase()];
               return (
-                <Link key={c.id} href={`/menu#cat-${c.id}`} className={`group relative isolate flex items-end overflow-hidden rounded-[20px] text-white no-underline ${photo ? 'bg-espresso' : 'bg-[linear-gradient(135deg,var(--caramel),var(--espresso))]'} ${BENTO_POS[ci] ?? 'max-[860px]:col-auto'}`}>
+                <Link key={c.id} href={`/menu#cat-${c.id}`} className={`group relative isolate flex items-end overflow-hidden rounded-[20px] text-white no-underline ${photo ? 'bg-charcoal' : 'bg-charcoal'} ${BENTO_POS[ci] ?? 'max-[860px]:col-auto'}`}>
                   {photo && <Image src={photo} alt="" fill sizes="(max-width: 860px) 100vw, 50vw" className="z-[-2] object-cover transition-transform duration-500 ease-[ease] group-hover:scale-105" />}
-                  <span className="absolute inset-0 z-[-1] bg-[linear-gradient(to_top,rgba(53,37,31,0.88),rgba(53,37,31,0.15)_70%)]" />
+                  <span className="absolute inset-0 z-[-1] bg-[linear-gradient(to_top,rgba(41,45,41,0.88),rgba(41,45,41,0.15)_70%)]" />
                   <span className="flex flex-col gap-1.5 p-[clamp(16px,2vw,26px)]">
-                    <span className="text-[0.78rem] font-extrabold uppercase tracking-[0.12em] text-[#f0e8db]">
+                    <span className="text-[0.78rem] font-extrabold uppercase tracking-[0.12em] text-on-dark-muted">
                       {c.count} {c.count === 1 ? 'dish' : 'dishes'}
                     </span>
                     <h3 className="m-0 text-[clamp(1.5rem,2.2vw,2.2rem)] text-white">{c.name}</h3>
-                    <p className={`m-0 max-w-[44ch] text-[0.95rem] leading-[1.45] text-[#f0e8db] ${ci === 1 || ci === 2 ? 'hidden' : ''}`}>{CATEGORY_BLURBS[c.name.trim().toLowerCase()] ?? ''}</p>
+                    <p className={`m-0 max-w-[44ch] text-[0.95rem] leading-[1.45] text-on-dark-muted ${ci === 1 || ci === 2 ? 'hidden' : ''}`}>{CATEGORY_BLURBS[c.name.trim().toLowerCase()] ?? ''}</p>
                     <span className="mt-1.5 font-extrabold" aria-hidden="true">
                       View →
                     </span>
@@ -140,8 +140,8 @@ export default async function AboutPage() {
           <h2 className={H2}>What happens after you order</h2>
           <ol className="m-0 mt-10 grid list-none grid-cols-2 gap-x-[clamp(32px,6vw,96px)] p-0 max-[700px]:grid-cols-1">
             {PROCESS.map((p, i) => (
-              <li key={p.title} className="border-t border-espresso pb-14 pt-9 max-[700px]:pb-9 max-[700px]:pt-7">
-                <span className="mb-9 block text-espresso max-[700px]:mb-[22px]" aria-hidden="true">
+              <li key={p.title} className="border-t border-charcoal pb-14 pt-9 max-[700px]:pb-9 max-[700px]:pt-7">
+                <span className="mb-9 block text-charcoal max-[700px]:mb-[22px]" aria-hidden="true">
                   <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
                     {PROC_ICONS[i % PROC_ICONS.length]}
                   </svg>
@@ -160,14 +160,14 @@ export default async function AboutPage() {
             <p className={KICKER}>Questions</p>
             <h2 id="faq-title" className={H2}>Good to know</h2>
             <p className="muted">Can’t find your answer? We are happy to help.</p>
-            <Link href="/help" className="group/link inline-flex items-center gap-2 border-b-2 border-transparent pb-0.5 font-extrabold text-espresso no-underline hover:border-[var(--caramel)]">
+            <Link href="/help" className="group/link inline-flex items-center gap-2 border-b-2 border-transparent pb-0.5 font-extrabold text-charcoal no-underline hover:border-sage">
               Contact us <span aria-hidden="true" className="transition-transform duration-200 ease-[ease] group-hover/link:translate-x-1 motion-reduce:transition-none">→</span>
             </Link>
           </div>
           <div>
             {faqs.map((f) => (
               <details key={f.q} className="group border-b border-[var(--border)] py-1">
-                <summary className="flex cursor-pointer list-none justify-between gap-4 py-[18px] text-[1.1rem] font-extrabold after:text-[1.4rem] after:leading-none after:text-caramel after:content-['+'] group-open:after:content-['–'] [&::-webkit-details-marker]:hidden">{f.q}</summary>
+                <summary className="flex cursor-pointer list-none justify-between gap-4 py-[18px] text-[1.1rem] font-extrabold after:text-[1.4rem] after:leading-none after:text-charcoal after:content-['+'] group-open:after:content-['–'] [&::-webkit-details-marker]:hidden">{f.q}</summary>
                 <p className="m-0 mb-[18px] max-w-[62ch] leading-[1.65] text-muted">{f.a}</p>
               </details>
             ))}
@@ -175,13 +175,13 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-espresso py-[clamp(48px,7vw,88px)] text-[#e6ddcf]">
+      <section className="bg-charcoal py-[clamp(48px,7vw,88px)] text-on-dark-muted">
         <div className="wrap flex flex-wrap items-center justify-between gap-x-12 gap-y-6">
           <div>
             <h2 className="m-0 mb-2 text-[clamp(1.8rem,3.6vw,2.6rem)] text-white">Hungry? Let’s get you sorted.</h2>
             <p className="m-0">Good food. Good mood. Order for pickup or delivery in a few taps.</p>
           </div>
-          <Link href="/menu" className="btn lg border-[var(--caramel)] bg-[var(--caramel)] text-espresso">
+          <Link href="/menu" className="btn primary lg">
             See the menu <span aria-hidden="true">→</span>
           </Link>
         </div>

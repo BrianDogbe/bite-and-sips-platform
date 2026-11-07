@@ -95,15 +95,15 @@ export default async function Overview() {
         </div>
         <div className="flex items-center flex-wrap [gap:10px] [padding-top:6px] dash-head-chips">
           {!settings.ordering.acceptingOrders && <span className="badge danger">Online ordering paused</span>}
-          <span className="inline-flex items-center [height:34px] [padding:0_14px] rounded-full [background:#fff] [border:1px_solid_var(--line)] [font-size:0.85rem] font-bold [color:var(--espresso)] [&.muted-chip]:bg-transparent [&.muted-chip]:font-semibold [&.muted-chip]:[color:var(--muted)]">{formatLocalDate(new Date(), tz)}</span>
-          <span className="inline-flex items-center [height:34px] [padding:0_14px] rounded-full [background:#fff] [border:1px_solid_var(--line)] [font-size:0.85rem] font-bold [color:var(--espresso)] [&.muted-chip]:bg-transparent [&.muted-chip]:font-semibold [&.muted-chip]:[color:var(--muted)] muted-chip">Test orders excluded</span>
+          <span className="inline-flex items-center [height:34px] [padding:0_14px] rounded-full [background:#fff] [border:1px_solid_var(--line)] [font-size:0.85rem] font-bold [color:var(--charcoal)] [&.muted-chip]:bg-transparent [&.muted-chip]:font-semibold [&.muted-chip]:[color:var(--muted)]">{formatLocalDate(new Date(), tz)}</span>
+          <span className="inline-flex items-center [height:34px] [padding:0_14px] rounded-full [background:#fff] [border:1px_solid_var(--line)] [font-size:0.85rem] font-bold [color:var(--charcoal)] [&.muted-chip]:bg-transparent [&.muted-chip]:font-semibold [&.muted-chip]:[color:var(--muted)] muted-chip">Test orders excluded</span>
           <LiveRefresh topics={['admin']} />
         </div>
       </div>
 
       <div className="grid [grid-template-columns:repeat(auto-fit,_minmax(230px,_1fr))] [gap:20px] [margin-bottom:24px]">
         {kpis.map((k) => (
-          <Link key={k.label} href={k.href} className={`flex items-start justify-between [gap:14px] [padding:22px_24px] [background:#fff] [border:1px_solid_var(--line)] [border-radius:16px] no-underline [color:inherit] [box-shadow:0_1px_2px_rgba(53,_37,_31,_0.04)] [transition:box-shadow_0.15s,_transform_0.15s] hover:[box-shadow:0_10px_24px_rgba(53,_37,_31,_0.1)] hover:[transform:translateY(-1px)] dash-kpi${k.tone ? ` ${k.tone}` : ''}`}>
+          <Link key={k.label} href={k.href} className={`flex items-start justify-between [gap:14px] [padding:22px_24px] [background:#fff] [border:1px_solid_var(--line)] [border-radius:16px] no-underline [color:inherit] [box-shadow:0_1px_2px_rgba(41,_45,_41,_0.04)] [transition:box-shadow_0.15s,_transform_0.15s] hover:[box-shadow:0_10px_24px_rgba(41,_45,_41,_0.1)] hover:[transform:translateY(-1px)] dash-kpi${k.tone ? ` ${k.tone}` : ''}`}>
             <div>
               <div className="[color:var(--muted)] [font-size:0.9rem] font-semibold">{k.label}</div>
               <div className="[font-size:1.9rem] font-extrabold [line-height:1.2] [margin:6px_0_4px] tabular-nums [.dash-kpi.danger_&]:[color:var(--danger)]">{k.value}</div>
@@ -121,7 +121,7 @@ export default async function Overview() {
             <Link href="/admin/kitchen" className={`${C_DASH_ICO} sm`} aria-label="Open kitchen monitor"><Icon name="flame" size={18} /></Link>
           </div>
           <div className="flex items-baseline justify-between [&_strong]:[font-size:2rem] [&_strong]:font-extrabold"><span className="muted">Orders in the kitchen</span><strong>{kitchenTotal}</strong></div>
-          <div className="[height:10px] rounded-full [background:var(--ivory-2)] overflow-hidden [&.thin]:[height:8px] [&_span]:block [&_span]:[height:100%] [&_span]:rounded-full [&_span]:[background:var(--espresso)]" role="img" aria-label={`${c.newOrders} waiting, ${c.preparing} preparing`}>
+          <div className="[height:10px] rounded-full [background:var(--oat)] overflow-hidden [&.thin]:[height:8px] [&_span]:block [&_span]:[height:100%] [&_span]:rounded-full [&_span]:[background:var(--sage)]" role="img" aria-label={`${c.newOrders} waiting, ${c.preparing} preparing`}>
             <span style={{ width: kitchenTotal ? `${(c.preparing / kitchenTotal) * 100}%` : '0%' }} />
           </div>
           <div className={C_DASH_TILES}>
@@ -192,14 +192,14 @@ export default async function Overview() {
             </div>
             <div className={`${C_DASH_TILES} two`}>
               <div className={`${C_DASH_TILE} sage`}><span>Sales</span><strong>{formatGHS(Math.round(weekSales * 100))}</strong></div>
-              <div className={`${C_DASH_TILE} caramel`}><span>Expenses</span><strong>{formatGHS(fin?.expenses ?? Math.round(weekExpenses * 100))}</strong></div>
+              <div className={`${C_DASH_TILE} accent`}><span>Expenses</span><strong>{formatGHS(fin?.expenses ?? Math.round(weekExpenses * 100))}</strong></div>
             </div>
             {weekSales === 0 && weekExpenses === 0 ? (
               <p className={C_EMPTY_BOX}>No sales or expenses recorded in the last 7 days.</p>
             ) : (
               <>
-                <LineChart labels={labels} series={[{ name: 'Sales', values: salesSeries, color: '#5d6a52' }, { name: 'Expenses', values: expSeries, color: '#c58b59' }]} ariaLabel="Daily sales and expenses over the last 7 days, in cedis" />
-                <div className="flex justify-center [gap:24px] [font-size:0.85rem] [color:var(--muted)] [&_i]:inline-block [&_i]:[width:10px] [&_i]:[height:10px] [&_i]:rounded-[50%] [&_i]:[margin-right:8px]"><span><i style={{ background: '#5d6a52' }} />Sales</span><span><i style={{ background: '#c58b59' }} />Expenses</span></div>
+                <LineChart labels={labels} series={[{ name: 'Sales', values: salesSeries, color: 'var(--sage)' }, { name: 'Expenses', values: expSeries, color: 'var(--terracotta)' }]} ariaLabel="Daily sales and expenses over the last 7 days, in cedis" />
+                <div className="flex justify-center [gap:24px] [font-size:0.85rem] [color:var(--muted)] [&_i]:inline-block [&_i]:[width:10px] [&_i]:[height:10px] [&_i]:rounded-[50%] [&_i]:[margin-right:8px]"><span><i style={{ background: 'var(--sage)' }} />Sales</span><span><i style={{ background: 'var(--terracotta)' }} />Expenses</span></div>
               </>
             )}
           </section>
@@ -219,7 +219,7 @@ export default async function Overview() {
               {ov.popular.map((x) => (
                 <li key={x.name}>
                   <div className="flex justify-between [gap:12px] [margin-bottom:6px] font-semibold"><span>{x.name}</span><strong className="tnum">{x.qty}</strong></div>
-                  <div className="[height:10px] rounded-full [background:var(--ivory-2)] overflow-hidden [&.thin]:[height:8px] [&_span]:block [&_span]:[height:100%] [&_span]:rounded-full [&_span]:[background:var(--espresso)] thin"><span style={{ width: `${(x.qty / popMax) * 100}%` }} /></div>
+                  <div className="[height:10px] rounded-full [background:var(--oat)] overflow-hidden [&.thin]:[height:8px] [&_span]:block [&_span]:[height:100%] [&_span]:rounded-full [&_span]:[background:var(--sage)] thin"><span style={{ width: `${(x.qty / popMax) * 100}%` }} /></div>
                 </li>
               ))}
             </ol>
@@ -254,7 +254,7 @@ export default async function Overview() {
               {notes.slice(0, 8).map((n, i) => {
                 const inner = (
                   <>
-                    <span className={`flex-none [width:10px] [height:10px] rounded-[50%] [margin-top:6px] [background:var(--info)] [&.danger]:[background:var(--danger)] [&.warn]:[background:var(--caramel)] [&.ok]:[background:var(--ok)] ${n.tone}`} aria-hidden="true" />
+                    <span className={`flex-none [width:10px] [height:10px] rounded-[50%] [margin-top:6px] [background:var(--info)] [&.danger]:[background:var(--danger)] [&.warn]:[background:var(--status-prep)] [&.ok]:[background:var(--ok)] ${n.tone}`} aria-hidden="true" />
                     <span>
                       <strong>{n.title}</strong>
                       <span className="small muted">{n.desc}</span>

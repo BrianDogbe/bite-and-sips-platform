@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: 'B&S Rider', statusBarStyle: 'default' },
   icons: { icon: '/icons/rider-192.png', apple: '/icons/rider-192.png' },
 };
-export const viewport: Viewport = { themeColor: '#35251f', width: 'device-width', initialScale: 1, viewportFit: 'cover' };
+export const viewport: Viewport = { themeColor: '#292d29', width: 'device-width', initialScale: 1, viewportFit: 'cover' };
 
 export default function RiderLayout({ children }: { children: React.ReactNode }) {
   return (

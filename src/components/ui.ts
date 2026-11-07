@@ -2,14 +2,14 @@
 
 /** Modal dialog that is a centred card on desktop and a bottom sheet on phones. */
 export const DIALOG =
-  'w-[min(560px,calc(100vw-24px))] max-h-[calc(100dvh-24px)] rounded-[var(--r-lg)] border-0 bg-[var(--surface)] p-0 text-[var(--ink)] shadow-[var(--shadow-2)] backdrop:bg-[rgba(10,30,22,0.55)] max-[640px]:m-0 max-[640px]:mt-auto max-[640px]:max-h-[92dvh] max-[640px]:w-screen max-[640px]:max-w-[100vw] max-[640px]:rounded-b-none';
+  'w-[min(560px,calc(100vw-24px))] max-h-[calc(100dvh-24px)] rounded-[var(--r-lg)] border-0 bg-[var(--surface)] p-0 text-[var(--ink)] shadow-[var(--shadow-2)] backdrop:bg-[rgba(41,45,41,0.55)] max-[640px]:m-0 max-[640px]:mt-auto max-[640px]:max-h-[92dvh] max-[640px]:w-screen max-[640px]:max-w-[100vw] max-[640px]:rounded-b-none';
 
 /** A group of choices (radio buttons or checkboxes) with a legend. */
 export const OPTGROUP = 'm-0 mt-[18px] border-0 p-0';
 export const OPT_LEGEND = 'm-0 mb-2 flex w-full items-baseline gap-2 p-0 font-bold';
 /** One choice row; highlights when its input is checked and fades when disabled. */
 export const OPT =
-  'mb-2 flex cursor-pointer items-center gap-3 rounded-[var(--r-md)] border-[1.5px] border-line p-3 has-[input:checked]:border-espresso has-[input:checked]:bg-[#fbf1e3] has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-50 [&_input]:size-5 [&_input]:accent-espresso';
+  'mb-2 flex cursor-pointer items-center gap-3 rounded-[var(--r-md)] border-[1.5px] border-line p-3 has-[input:checked]:border-sage has-[input:checked]:bg-sage-tint has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-50 [&_input]:size-5 [&_input]:accent-sage';
 
 /** Quantity stepper: [ - ] 1 [ + ] */
 export const QTY = 'inline-flex items-center rounded-full border-[1.5px] border-[var(--line-strong)]';
@@ -34,7 +34,7 @@ export const TWO_COL =
 export const SIDEBAR = 'sticky top-20 max-[900px]:static';
 
 export const DAY_CHIP =
-  'min-h-[38px] cursor-pointer rounded-full border-[1.5px] border-line-strong bg-[var(--surface)] px-3.5 font-[family-name:var(--font-body)] text-[0.9rem] font-bold [@media(pointer:coarse)]:min-h-11 aria-pressed:border-[var(--leaf)] aria-pressed:bg-[var(--leaf-3)] aria-pressed:text-[var(--leaf)]';
+  'min-h-[38px] cursor-pointer rounded-full border-[1.5px] border-line-strong bg-[var(--surface)] px-3.5 font-[family-name:var(--font-body)] text-[0.9rem] font-bold [@media(pointer:coarse)]:min-h-11 aria-pressed:border-sage aria-pressed:bg-sage-tint aria-pressed:text-sage-deep';
 
 // Shared class sets (generated from the old stylesheet)
 export const C_ADMIN_TOP =
@@ -42,27 +42,27 @@ export const C_ADMIN_TOP =
 export const C_BAR_CARET =
   "[color:var(--muted)] [.rt-user_&]:[color:rgba(255,_255,_255,_.7)] [.rt-user_&]:flex-none";
 export const C_BAR_DROPDOWN =
-  "absolute [right:0] [top:calc(100%_+_8px)] [min-width:190px] [z-index:30] grid [padding:6px] [background:#fff] [border:1px_solid_var(--line)] [border-radius:14px] [box-shadow:0_14px_32px_rgba(53,_37,_31,_0.16)] [&_a]:flex [&_a]:items-center [&_a]:[gap:10px] [&_a]:[width:100%] [&_a]:[padding:11px_14px] [&_a]:border-0 [&_a]:[border-radius:10px] [&_a]:bg-transparent [&_a]:[color:var(--ink)] [&_a]:[font:inherit] [&]:[&_a]:font-bold [&]:[&_a]:[font-size:0.92rem] [&_a]:text-left [&_a]:no-underline [&_a]:cursor-pointer [&_button]:flex [&_button]:items-center [&_button]:[gap:10px] [&_button]:[width:100%] [&_button]:[padding:11px_14px] [&_button]:border-0 [&_button]:[border-radius:10px] [&_button]:bg-transparent [&_button]:[color:var(--ink)] [&_button]:[font:inherit] [&]:[&_button]:font-bold [&]:[&_button]:[font-size:0.92rem] [&_button]:text-left [&_button]:no-underline [&_button]:cursor-pointer [&_a:hover]:[background:var(--ivory)] [&_button:hover]:[background:var(--ivory)] [.kds-top_&]:[z-index:40]";
+  "absolute [right:0] [top:calc(100%_+_8px)] [min-width:190px] [z-index:30] grid [padding:6px] [background:#fff] [border:1px_solid_var(--line)] [border-radius:14px] [box-shadow:0_14px_32px_rgba(41,_45,_41,_0.16)] [&_a]:flex [&_a]:items-center [&_a]:[gap:10px] [&_a]:[width:100%] [&_a]:[padding:11px_14px] [&_a]:border-0 [&_a]:[border-radius:10px] [&_a]:bg-transparent [&_a]:[color:var(--ink)] [&_a]:[font:inherit] [&]:[&_a]:font-bold [&]:[&_a]:[font-size:0.92rem] [&_a]:text-left [&_a]:no-underline [&_a]:cursor-pointer [&_button]:flex [&_button]:items-center [&_button]:[gap:10px] [&_button]:[width:100%] [&_button]:[padding:11px_14px] [&_button]:border-0 [&_button]:[border-radius:10px] [&_button]:bg-transparent [&_button]:[color:var(--ink)] [&_button]:[font:inherit] [&]:[&_button]:font-bold [&]:[&_button]:[font-size:0.92rem] [&_button]:text-left [&_button]:no-underline [&_button]:cursor-pointer [&_a:hover]:[background:var(--ivory)] [&_button:hover]:[background:var(--ivory)] [.kds-top_&]:[z-index:40]";
 export const C_BAR_DROPDOWN_OUT =
   "[.bar-dropdown_&]:[color:var(--danger)] [.bar-dropdown_&]:[border-top:1px_solid_var(--line)] [.bar-dropdown_&]:[border-radius:0_0_10px_10px] [.bar-dropdown_&]:[margin-top:4px]";
 export const C_BRAND =
-  "inline-flex items-center [gap:10px] no-underline [font-family:var(--font-display)] font-normal [font-size:1.6rem] [letter-spacing:0] [color:var(--espresso)] whitespace-nowrap [.kds-top_&]:[color:var(--espresso)] [.kds-top_&]:[font-size:1.1rem] max-[400px]:[font-size:1.3rem] [.admin-main_.kds-top_&]:hidden [.admin-side_&]:[color:var(--espresso)] [.admin-side_&]:[border-bottom:0] [.admin-side_&]:[padding:4px_10px_18px] [.admin-side_&]:[margin-bottom:0] [.admin-side_&]:font-extrabold [.admin-side_&&]:[font-size:1.25rem]";
+  "inline-flex items-center [gap:10px] no-underline [font-family:var(--font-display)] font-normal [font-size:1.6rem] [letter-spacing:0] [color:var(--charcoal)] whitespace-nowrap [.kds-top_&]:[color:var(--charcoal)] [.kds-top_&]:[font-size:1.1rem] max-[400px]:[font-size:1.3rem] [.admin-main_.kds-top_&]:hidden [.admin-side_&]:[color:var(--charcoal)] [.admin-side_&]:[border-bottom:0] [.admin-side_&]:[padding:4px_10px_18px] [.admin-side_&]:[margin-bottom:0] [.admin-side_&]:font-extrabold [.admin-side_&&]:[font-size:1.25rem]";
 export const C_CASES_TABLE =
   "[&_th]:[padding:16px_18px] [&_td]:[padding:16px_18px]";
 export const C_CHECK_CARD =
-  "items-center [gap:16px] [padding:18px_20px] [border:1px_solid_var(--line,_var(--border))] [border-radius:12px] [background:var(--surface,_#fff)] hover:[border-color:var(--espresso)] [&_>_span]:grid [&_>_span]:[gap:4px] [&_>_span]:font-bold [&_.hint]:font-normal [&_input]:[margin-top:0] [.ie-checks_&]:[padding:12px_14px] [.ie-checks_&]:[gap:10px] aria-disabled:[opacity:.45] aria-disabled:cursor-not-allowed [&[aria-disabled=true]_input]:cursor-not-allowed";
+  "items-center [gap:16px] [padding:18px_20px] [border:1px_solid_var(--line,_var(--border))] [border-radius:12px] [background:var(--surface,_#fff)] hover:[border-color:var(--sage)] [&_>_span]:grid [&_>_span]:[gap:4px] [&_>_span]:font-bold [&_.hint]:font-normal [&_input]:[margin-top:0] [.ie-checks_&]:[padding:12px_14px] [.ie-checks_&]:[gap:10px] aria-disabled:[opacity:.45] aria-disabled:cursor-not-allowed [&[aria-disabled=true]_input]:cursor-not-allowed";
 export const C_DASH_CARD =
   "[padding:24px] flex flex-col [gap:18px]";
 export const C_DASH_CARD_HEAD =
   "flex items-start justify-between [gap:12px] [&_h2]:m-0 [&_h2]:[font-size:1.1rem] [&_h2]:font-extrabold [.admin-main_.dash-card_&_h2]:m-0 [.admin-main_.dash-card_&_h2]:[font-size:1.1rem] [.admin-main_.dash-card_&_h2]:font-extrabold";
 export const C_DASH_ICO =
-  "[.dash-kpi.danger_&]:[background:var(--danger-bg)] [.dash-kpi.danger_&]:[color:var(--danger)] flex-none [width:46px] [height:46px] [border-radius:12px] grid place-items-center [background:var(--espresso)] [color:#fff] no-underline [&.sm]:[width:38px] [&.sm]:[height:38px] [&.sm]:[border-radius:10px] [&.sm]:[background:var(--sage-tint)] [&.sm]:[color:var(--sage-dark)] [a&.sm:hover]:[background:var(--espresso)] [a&.sm:hover]:[color:#fff]";
+  "[.dash-kpi.danger_&]:[background:var(--danger-bg)] [.dash-kpi.danger_&]:[color:var(--danger)] flex-none [width:46px] [height:46px] [border-radius:12px] grid place-items-center [background:var(--sage)] [color:#fff] no-underline [&.sm]:[width:38px] [&.sm]:[height:38px] [&.sm]:[border-radius:10px] [&.sm]:[background:var(--sage-tint)] [&.sm]:[color:var(--sage-deep)] [a&.sm:hover]:[background:var(--sage)] [a&.sm:hover]:[color:#fff]";
 export const C_DASH_TILE =
-  "grid [gap:4px] [padding:14px_16px] [border-radius:12px] [background:var(--ivory)] [border:1px_solid_var(--line)] no-underline [color:inherit] [&_span]:[font-size:0.8rem] [&_span]:[color:var(--muted)] [&_span]:font-semibold [&_strong]:[font-size:1.4rem] [&_strong]:font-extrabold [&_strong]:tabular-nums [&.danger]:[background:var(--danger-bg)] [&.danger]:[border-color:#f2b8b2] [&.danger_strong]:[color:var(--danger)] [&.sage]:[background:var(--sage-tint)] [&.sage]:[border-color:#d3dcc9] [&.caramel]:[background:var(--caramel-tint)] [&.caramel]:[border-color:#ead3bb]";
+  "grid [gap:4px] [padding:14px_16px] [border-radius:12px] [background:var(--ivory)] [border:1px_solid_var(--line)] no-underline [color:inherit] [&_span]:[font-size:0.8rem] [&_span]:[color:var(--muted)] [&_span]:font-semibold [&_strong]:[font-size:1.4rem] [&_strong]:font-extrabold [&_strong]:tabular-nums [&.danger]:[background:var(--danger-bg)] [&.danger]:[border-color:#f2b8b2] [&.danger_strong]:[color:var(--danger)] [&.sage]:[background:var(--sage-tint)] [&.sage]:[border-color:var(--sage-line)] [&.accent]:[background:var(--terracotta-tint)] [&.accent]:[border-color:var(--terracotta-line)]";
 export const C_DASH_TILES =
   "grid [grid-template-columns:repeat(3,_minmax(0,_1fr))] [gap:12px] [&.two]:[grid-template-columns:repeat(2,_minmax(0,_1fr))] max-[760px]:[grid-template-columns:1fr_1fr]";
 export const C_DSP_COUNT =
-  "[min-width:28px] text-center [padding:2px_10px] rounded-full [background:var(--espresso)] [color:#fff] [font-size:0.85rem] font-bold";
+  "[min-width:28px] text-center [padding:2px_10px] rounded-full [background:var(--charcoal)] [color:#fff] [font-size:0.85rem] font-bold";
 export const C_DSP_EMPTY =
   "grid place-items-center [min-height:84px] m-0 [border:1.5px_dashed_var(--line-strong,_var(--border))] [border-radius:12px] [color:var(--muted)] font-semibold text-center [padding:12px]";
 export const C_DSP_HEAD =
@@ -82,9 +82,9 @@ export const C_IE_ROW =
 export const C_IE_ROWS =
   "grid [gap:12px] [margin-bottom:14px]";
 export const C_JOB_CHIP =
-  "inline-flex items-center [padding:5px_12px] rounded-full [font-size:.875rem] font-bold [&.fee]:[background:var(--sage-tint)] [&.fee]:[color:var(--sage-dark)] [&.cash]:[background:var(--caramel-tint)] [&.cash]:[color:var(--caramel-text)]";
+  "inline-flex items-center [padding:5px_12px] rounded-full [font-size:.875rem] font-bold [&.fee]:[background:var(--sage-tint)] [&.fee]:[color:var(--sage-deep)] [&.cash]:[background:var(--terracotta-tint)] [&.cash]:[color:var(--charcoal)]";
 export const C_JOB_ICO =
-  "grid place-items-center [width:48px] [height:48px] rounded-[50%] [background:var(--sage-tint)] [color:var(--sage-dark)] border-0 hover:[background:var(--sage-dark)] hover:[color:#fff]";
+  "grid place-items-center [width:48px] [height:48px] rounded-[50%] [background:var(--sage-tint)] [color:var(--sage-deep)] border-0 hover:[background:var(--sage)] hover:[color:#fff]";
 export const C_KPI =
   "[background:var(--surface)] [border:1px_solid_var(--line)] [border-radius:var(--r-md)] [padding:14px] no-underline block [&_.v]:[font-family:var(--font-body)] [&_.v]:[font-size:1.9rem] [&_.v]:font-extrabold [&_.v]:[line-height:1.1] [&_.v]:tabular-nums [&_.l]:[color:var(--muted)] [&_.l]:[font-size:0.9rem] [.ov-kpis_&]:[padding:clamp(16px,_2vw,_24px)]";
 export const C_LIVE_PILL =
@@ -92,7 +92,7 @@ export const C_LIVE_PILL =
 export const C_LOGIN_CARD =
   "[width:min(420px,_100%)] [background:var(--surface)] [border-radius:var(--r-lg)] [padding:28px]";
 export const C_LOGIN_WRAP =
-  "[min-height:100dvh] grid place-items-center [padding:24px_16px] [background:var(--leaf)]";
+  "[min-height:100dvh] grid place-items-center [padding:24px_16px] [background:var(--charcoal)]";
 export const C_MENU_LAYOUT =
   "grid [align-items:start] [grid-template-columns:minmax(0,_2fr)_minmax(320px,_1fr)] [gap:28px] max-[1100px]:[grid-template-columns:1fr] [&_>_*]:[min-width:0]";
 export const C_MENU_SIDE =
@@ -112,11 +112,11 @@ export const C_SET_LABEL =
 export const C_SET_ROWS =
   "grid [gap:22px] [max-width:760px]";
 export const C_SET_STATUS =
-  "flex flex-wrap items-center [gap:8px_14px] [max-width:760px] m-0 [padding:16px_20px] [border-radius:12px] [background:var(--ivory-2,_#efe8d9)] [&_.hint]:[flex-basis:100%]";
+  "flex flex-wrap items-center [gap:8px_14px] [max-width:760px] m-0 [padding:16px_20px] [border-radius:12px] [background:var(--oat)] [&_.hint]:[flex-basis:100%]";
 export const C_SIDE_AVATAR =
-  "flex-none [width:38px] [height:38px] rounded-[50%] grid place-items-center [background:var(--espresso)] [color:var(--ivory)] font-extrabold [.bar-menu_.bar-user_&]:[width:36px] [.bar-menu_.bar-user_&]:[height:36px] [.rt-user_&]:[width:38px] [.rt-user_&]:[height:38px] [.rt-user_&]:flex-none [.rt-user_&]:[background:var(--ivory)] [.rt-user_&]:[color:var(--espresso)]";
+  "flex-none [width:38px] [height:38px] rounded-[50%] grid place-items-center [background:var(--charcoal)] [color:var(--white)] font-extrabold [.bar-menu_.bar-user_&]:[width:36px] [.bar-menu_.bar-user_&]:[height:36px] [.rt-user_&]:[width:38px] [.rt-user_&]:[height:38px] [.rt-user_&]:flex-none [.rt-user_&]:[background:var(--ivory)] [.rt-user_&]:[color:var(--charcoal)]";
 export const C_TABS =
-  "flex [gap:4px] [border-bottom:1.5px_solid_var(--line)] [margin-bottom:16px] overflow-x-auto [&_a]:[padding:10px_14px] [&_a]:no-underline [&_a]:font-bold [&_a]:[border-bottom:3px_solid_transparent] [&_a]:[margin-bottom:-1.5px] [&_a]:whitespace-nowrap [&_a]:[color:var(--muted)] [&_a[aria-current=page]]:[border-color:var(--leaf)] [&_a[aria-current=page]]:[color:var(--ink)] [.admin-main_&]:[gap:10px] [.admin-main_&]:[margin-bottom:28px] [.admin-main_&_a]:[padding:12px_20px] [&.tabs-pills]:[border-bottom:0] [&.tabs-pills]:[gap:10px] [&.tabs-pills_a]:[margin-bottom:0] [&.tabs-pills_a]:[border:1.5px_solid_var(--line,_var(--border))] [&.tabs-pills_a]:rounded-full [&.tabs-pills_a]:[background:var(--surface,_#fff)] [&&.tabs-pills_a]:[padding:10px_22px] [&.tabs-pills_a[aria-current=page]]:[background:var(--espresso)] [&.tabs-pills_a[aria-current=page]]:[border-color:var(--espresso)] [&.tabs-pills_a[aria-current=page]]:[color:#fff]";
+  "flex [gap:4px] [border-bottom:1.5px_solid_var(--line)] [margin-bottom:16px] overflow-x-auto [&_a]:[padding:10px_14px] [&_a]:no-underline [&_a]:font-bold [&_a]:[border-bottom:3px_solid_transparent] [&_a]:[margin-bottom:-1.5px] [&_a]:whitespace-nowrap [&_a]:[color:var(--muted)] [&_a[aria-current=page]]:[border-color:var(--sage)] [&_a[aria-current=page]]:[color:var(--ink)] [.admin-main_&]:[gap:10px] [.admin-main_&]:[margin-bottom:28px] [.admin-main_&_a]:[padding:12px_20px] [&.tabs-pills]:[border-bottom:0] [&.tabs-pills]:[gap:10px] [&.tabs-pills_a]:[margin-bottom:0] [&.tabs-pills_a]:[border:1.5px_solid_var(--line,_var(--border))] [&.tabs-pills_a]:rounded-full [&.tabs-pills_a]:[background:var(--surface,_#fff)] [&&.tabs-pills_a]:[padding:10px_22px] [&.tabs-pills_a[aria-current=page]]:[background:var(--sage)] [&.tabs-pills_a[aria-current=page]]:[border-color:var(--sage)] [&.tabs-pills_a[aria-current=page]]:[color:#fff]";
 export const C_TWO_COL =
   "grid [grid-template-columns:minmax(0,_2fr)_minmax(280px,_1fr)] [gap:18px] [align-items:start] max-[1100px]:[grid-template-columns:1fr] max-[860px]:[grid-template-columns:minmax(0,_1fr)]! [&_>_*]:[min-width:0]";
 export const C_ZONE_GROUPS =

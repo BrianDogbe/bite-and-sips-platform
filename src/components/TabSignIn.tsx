@@ -24,5 +24,5 @@ export function TabSignIn({ portal, loginPath }: { portal: 'admin' | 'kitchen' |
       .finally(() => window.location.replace(loginPath));
   }, [portal, loginPath]);
   if (ok) return null;
-  return <div aria-hidden="true" style={{ position: 'fixed', inset: 0, zIndex: 9999, background: 'var(--ivory, #faf6ee)' }} />;
+  return <div aria-hidden="true" style={{ position: 'fixed', inset: 0, zIndex: 9999, background: 'var(--ivory)' }} />;
 }

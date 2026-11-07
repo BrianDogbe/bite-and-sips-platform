@@ -67,10 +67,10 @@ export function ShopHeader({ name }: { name: string }) {
     'z-30 border-b transition-[background-color,box-shadow,border-color] duration-[250ms] motion-reduce:transition-none',
     home ? 'fixed inset-x-0' : 'sticky top-0',
     overHero
-      ? "isolate border-transparent bg-transparent before:pointer-events-none before:absolute before:inset-[0_0_-56px_0] before:-z-10 before:bg-gradient-to-b before:from-[rgba(53,37,31,0.62)] before:to-[rgba(53,37,31,0)] before:content-['']"
+      ? "isolate border-transparent bg-transparent before:pointer-events-none before:absolute before:inset-[0_0_-56px_0] before:-z-10 before:bg-gradient-to-b before:from-[rgba(41,45,41,0.62)] before:via-[rgba(41,45,41,0.62)] before:via-55% before:to-[rgba(41,45,41,0)] before:content-['']"
       : home
-        ? 'border-[var(--border)] bg-[rgba(247,242,233,0.96)] shadow-[0_6px_20px_rgba(53,37,31,0.08)] backdrop-blur-sm'
-        : 'border-line bg-[rgba(247,242,233,0.94)] backdrop-blur-sm',
+        ? 'border-[var(--border)] bg-[rgba(248,246,240,0.96)] shadow-[0_6px_20px_rgba(41,45,41,0.08)] backdrop-blur-sm'
+        : 'border-line bg-[rgba(248,246,240,0.94)] backdrop-blur-sm',
   ].join(' ');
   const innerCls = [
     'flex w-full min-h-16 items-center gap-4 max-[640px]:gap-2',
@@ -78,16 +78,16 @@ export function ShopHeader({ name }: { name: string }) {
   ].join(' ');
   const brandCls = [
     'inline-flex items-center gap-2.5 whitespace-nowrap font-[family-name:var(--font-display)] text-[1.6rem] font-normal no-underline max-[400px]:text-[1.3rem]',
-    overHero ? 'text-white [text-shadow:0_1px_6px_rgba(0,0,0,0.35)]' : 'text-espresso',
+    overHero ? 'text-white [text-shadow:0_1px_6px_rgba(0,0,0,0.35)]' : 'text-charcoal',
   ].join(' ');
   const linkCls = [
     'rounded-[var(--r-sm)] px-4 py-2.5 font-bold no-underline max-[640px]:hidden',
     overHero
       ? 'text-white [text-shadow:0_1px_6px_rgba(0,0,0,0.35)] hover:bg-[rgba(255,255,255,0.18)] aria-[current=page]:bg-[rgba(255,255,255,0.18)]'
-      : 'hover:bg-ivory-2 hover:text-espresso aria-[current=page]:bg-ivory-2 aria-[current=page]:text-espresso',
+      : 'hover:bg-oat hover:text-charcoal aria-[current=page]:bg-oat aria-[current=page]:text-charcoal',
   ].join(' ');
   const panelLinkCls =
-    'block border-b border-[var(--border)] px-1 py-3.5 text-[1.1rem] font-bold text-espresso no-underline last:border-b-0 aria-[current=page]:text-caramel';
+    'block border-b border-[var(--border)] px-1 py-3.5 text-[1.1rem] font-bold text-charcoal no-underline last:border-b-0 aria-[current=page]:text-sage-deep';
 
   return (
     <header className={headerCls}>
@@ -122,7 +122,7 @@ export function ShopHeader({ name }: { name: string }) {
           {showActive && (
             <Link
               href={`/track/${active.token}`}
-              className={`inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full border-[1.5px] px-3.5 font-bold no-underline max-[400px]:px-2.5 ${overHero ? 'border-[rgba(255,255,255,0.75)] text-white hover:bg-[rgba(255,255,255,0.18)]' : 'border-espresso text-espresso hover:bg-ivory-2'}`}
+              className={`inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full border-[1.5px] px-3.5 font-bold no-underline max-[400px]:px-2.5 ${overHero ? 'border-[rgba(255,255,255,0.75)] text-white hover:bg-[rgba(255,255,255,0.18)]' : 'border-charcoal text-charcoal hover:bg-oat'}`}
               aria-label={`Your order ${active.orderNumber} is in progress. Track it`}
             >
               <span className="size-2 rounded-full bg-sage motion-safe:animate-pulse" aria-hidden="true" />
@@ -133,7 +133,7 @@ export function ShopHeader({ name }: { name: string }) {
           )}
           <Link href="/checkout" className="btn primary sm relative" aria-label={`Cart, ${ready ? count : 0} items`}>
             <Icon name="cart" size={18} />
-            <span className="inline-grid h-[22px] min-w-[22px] place-items-center rounded-full bg-[var(--caramel)] px-1.5 text-[0.8rem] text-espresso" aria-hidden="true">
+            <span className="inline-grid h-[22px] min-w-[22px] place-items-center rounded-full bg-terracotta px-1.5 text-[0.8rem] text-charcoal" aria-hidden="true">
               {ready ? count : 0}
             </span>
           </Link>
@@ -142,7 +142,7 @@ export function ShopHeader({ name }: { name: string }) {
       {menuOpen && (
         <nav
           id="mobile-nav"
-          className="absolute inset-x-0 top-full hidden border-b border-[var(--border)] bg-ivory px-[var(--gutter)] pb-3.5 pt-2 shadow-[0_12px_28px_rgba(53,37,31,0.14)] max-[640px]:grid"
+          className="absolute inset-x-0 top-full hidden border-b border-[var(--border)] bg-ivory px-[var(--gutter)] pb-3.5 pt-2 shadow-[0_12px_28px_rgba(41,45,41,0.14)] max-[640px]:grid"
           aria-label="Mobile"
         >
           <Link href="/menu" aria-current={cur('/menu')} className={panelLinkCls}>

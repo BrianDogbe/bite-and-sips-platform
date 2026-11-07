@@ -9,8 +9,8 @@ export function GET() {
       scope: '/rider',
       display: 'standalone',
       orientation: 'portrait',
-      background_color: '#f3f5f2',
-      theme_color: '#35251f',
+      background_color: '#f8f6f0',
+      theme_color: '#292d29',
       icons: [
         { src: '/icons/rider-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
         { src: '/icons/rider-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },

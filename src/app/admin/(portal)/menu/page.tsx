@@ -63,12 +63,12 @@ export default async function MenuAdmin({ searchParams }: { searchParams: Promis
                   <div className="grid [gap:0] [border:1px_solid_var(--line,_var(--border))] [border-radius:14px] overflow-hidden [background:var(--surface,_#fff)]">
                     {list.map((i) => (
                       <article key={i.id} className={`grid [gap:20px] [grid-template-columns:88px_minmax(0,_1fr)_auto] [grid-template-areas:'img_info_price'_'img_badges_actions'] items-center [&]:[column-gap:28px] [&]:[row-gap:18px] [padding:30px_28px] [.mdish_+_&]:[border-top:1px_solid_var(--line,_var(--border))] [&.archived]:[opacity:0.65] max-[900px]:[grid-template-columns:72px_minmax(0,_1fr)] max-[900px]:[grid-template-areas:'img_info'_'img_price'_'badges_badges'_'actions_actions'] max-[900px]:[padding:24px_20px] max-[900px]:[column-gap:18px] mdish${i.isArchived ? ' archived' : ''}`}>
-                        <Link href={`/admin/menu/${i.id}`} className="block [border-radius:12px] [background:var(--ivory-2,_#efe8d9)] overflow-hidden [grid-area:img] [align-self:start] [width:88px] [height:88px] [&_img]:[width:100%] [&_img]:[height:100%] [&_img]:object-cover [&_img]:block max-[900px]:[width:72px] max-[900px]:[height:72px]" aria-label={`Edit ${i.name}`}>
+                        <Link href={`/admin/menu/${i.id}`} className="block [border-radius:12px] [background:var(--oat)] overflow-hidden [grid-area:img] [align-self:start] [width:88px] [height:88px] [&_img]:[width:100%] [&_img]:[height:100%] [&_img]:object-cover [&_img]:block max-[900px]:[width:72px] max-[900px]:[height:72px]" aria-label={`Edit ${i.name}`}>
                           {i.imageUrl ? (
                             // eslint-disable-next-line @next/next/no-img-element
                             <img src={i.imageUrl} alt="" loading="lazy" />
                           ) : (
-                            <span className="grid place-items-center [width:100%] [height:100%] [font-family:var(--font-display)] [font-size:1.8rem] [color:var(--espresso)] [background:linear-gradient(135deg,_var(--ivory-2,_#efe8d9),_var(--caramel-tint,_#f6ead9))]" aria-hidden="true">
+                            <span className="grid place-items-center [width:100%] [height:100%] [font-family:var(--font-display)] [font-size:1.8rem] [color:var(--charcoal)] [background:var(--oat)]" aria-hidden="true">
                               {i.name.trim().charAt(0).toUpperCase()}
                             </span>
                           )}

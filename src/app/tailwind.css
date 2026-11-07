@@ -10,15 +10,19 @@
 @import './overrides.css' layer(overrides);
 @import 'tailwindcss/utilities.css' layer(utilities);
 
-/* Brand tokens as Tailwind colours, reading the existing CSS variables (bg-espresso, text-sage, border-line …). */
+/* Brand tokens as Tailwind colours, reading the existing CSS variables (bg-sage, text-charcoal, border-line …). */
 @theme inline {
-  --color-espresso: var(--espresso);
   --color-ivory: var(--ivory);
-  --color-ivory-2: var(--ivory-2);
-  --color-sage: var(--sage-dark);
+  --color-oat: var(--oat);
+  --color-sage: var(--sage);
+  --color-sage-hover: var(--sage-hover);
+  --color-sage-deep: var(--sage-deep);
   --color-sage-tint: var(--sage-tint);
-  --color-caramel: var(--caramel-text);
-  --color-caramel-tint: var(--caramel-tint);
+  --color-charcoal: var(--charcoal);
+  --color-charcoal-2: var(--charcoal-2);
+  --color-on-dark-muted: var(--on-dark-muted);
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-tint: var(--terracotta-tint);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-muted: var(--muted);
@@ -85,14 +89,14 @@
   /* ---------- buttons ---------- */
   .btn {
     --bg: var(--surface);
-    --fg: var(--espresso);
+    --fg: var(--charcoal);
     --bd: var(--line-strong);
     @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-[var(--r-md)] border-[1.5px] border-[color:var(--bd)] bg-[color:var(--bg)] px-[18px] text-[color:var(--fg)] no-underline;
     font: 700 1rem/1 var(--font-body);
     transition: background 0.15s, border-color 0.15s, transform 0.08s;
   }
   .btn:hover {
-    @apply border-espresso bg-ivory;
+    @apply border-sage bg-ivory;
   }
   .btn:active {
     transform: translateY(1px);
@@ -103,23 +107,23 @@
     transform: none;
   }
   .btn.primary {
-    --bg: var(--espresso);
+    --bg: var(--sage);
     --fg: #ffffff;
-    --bd: var(--espresso);
+    --bd: var(--sage);
   }
   .btn.primary:hover,
   .btn.leaf:hover {
-    background: var(--espresso-2);
-    border-color: var(--espresso-2);
+    background: var(--sage-hover);
+    border-color: var(--sage-hover);
   }
   .btn.danger:hover {
     background: var(--danger);
     filter: brightness(0.92);
   }
   .btn.leaf {
-    --bg: var(--leaf);
+    --bg: var(--sage);
     --fg: #fff;
-    --bd: var(--leaf);
+    --bd: var(--sage);
   }
   .btn.danger {
     --bg: var(--danger);
@@ -142,7 +146,7 @@
     @apply min-h-9 px-3 text-[0.9rem];
   }
   .linkish {
-    @apply cursor-pointer border-0 bg-transparent p-0 font-bold text-espresso underline underline-offset-[3px];
+    @apply cursor-pointer border-0 bg-transparent p-0 font-bold text-charcoal underline underline-offset-[3px];
     font: inherit;
     font-weight: 700;
   }
@@ -170,8 +174,8 @@
   .input:focus,
   .select:focus,
   .textarea:focus {
-    @apply border-espresso outline-none;
-    box-shadow: 0 0 0 3px var(--leaf-3);
+    @apply border-sage outline-none;
+    box-shadow: 0 0 0 3px var(--sage-tint);
   }
   .input[aria-invalid='true'] {
     @apply border-danger;
@@ -183,7 +187,7 @@
     @apply flex cursor-pointer items-start gap-2.5;
   }
   .check input {
-    @apply mt-0.5 size-5 flex-none accent-espresso;
+    @apply mt-0.5 size-5 flex-none accent-sage;
   }
   .grid-2 {
     @apply grid grid-cols-[repeat(auto-fit,minmax(min(100%,220px),1fr))] gap-3.5;
@@ -226,7 +230,7 @@
     @apply bg-[color:var(--info-bg)] text-[#173f73];
   }
   .badge.neutral {
-    @apply bg-[#efe8d8] text-muted;
+    @apply bg-oat text-muted;
   }
   .badge.plain::before {
     @apply hidden;
@@ -260,7 +264,7 @@
     @apply w-full border-collapse text-[0.93rem];
   }
   table.data th {
-    @apply whitespace-nowrap border-b border-line bg-[#f8f3e8] px-3 py-2.5 text-left text-[0.82rem] font-bold text-muted;
+    @apply whitespace-nowrap border-b border-line bg-ivory px-3 py-2.5 text-left text-[0.82rem] font-bold text-muted;
   }
   table.data td {
     @apply border-b border-line px-3 py-2.5 align-top;

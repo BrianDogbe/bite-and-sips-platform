@@ -125,7 +125,7 @@ export function ItemSheet({
         </button>
         <div className="overflow-y-auto px-5 pb-4 pt-0">
           {item.imageUrl ? (
-            <div className="-mx-5 mb-4 aspect-video overflow-hidden bg-ivory-2" style={{ position: 'relative' }}>
+            <div className="-mx-5 mb-4 aspect-video overflow-hidden bg-oat" style={{ position: 'relative' }}>
               <Image src={item.imageUrl} alt={item.imageAlt ?? ''} fill sizes="560px" className="object-cover" />
             </div>
           ) : (
@@ -138,7 +138,7 @@ export function ItemSheet({
           {item.dietaryTags.length > 0 && (
             <p className="row" style={{ gap: 6 }}>
               {item.dietaryTags.map((t) => (
-                <span key={t} className="rounded-full bg-ivory-2 px-2 py-px text-[0.78rem] font-bold text-espresso">
+                <span key={t} className="rounded-full bg-oat px-2 py-px text-[0.78rem] font-bold text-charcoal">
                   {tagLabel(t)}
                 </span>
               ))}

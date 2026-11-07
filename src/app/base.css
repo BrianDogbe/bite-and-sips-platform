@@ -1,35 +1,34 @@
 /* Element-level defaults (box model, body, headings, links, focus ring, screen-reader helpers). Loaded in the lowest layer so components and page styles can override them. */
 :root {
   /* Official brand palette */
-  --espresso: #35251f;
-  --ivory: #f7f2e9;
-  --sage: #87947a;
-  --caramel: #c58b59;
+  --ivory: #f8f6f0; /* main background */
+  --oat: #eae6dc; /* subtle sections and separation */
+  --sage: #657765; /* brand accent: fills with white text */
+  --charcoal: #292d29; /* text and dark surfaces */
+  --terracotta: #c98265; /* sparing accent: fills and decoration, never small text */
   --white: #ffffff;
-  --charcoal: #292a27;
-  --border: #e7e0d6;
 
   /* Derived shades (kept to a minimum) */
-  --espresso-2: #4b362d; /* hover / raised espresso */
-  --ivory-2: #efe8da; /* selected surfaces, subtle bands */
-  --sage-dark: #5d6a52; /* sage as text on ivory/white (AA contrast) */
-  --sage-tint: #e9ede3;
-  --caramel-text: #8f5a2c; /* caramel as text on ivory/white (AA contrast) */
-  --caramel-tint: #f4e6d6;
+  --sage-hover: #566656; /* hover / active on sage fills */
+  --sage-deep: #4f5e4f; /* small active labels and icons (AA on ivory, oat and tints) */
+  --sage-tint: #e7ebe4; /* selected or soft sage surfaces */
+  --sage-line: #cfd6cc; /* border on a sage tint */
+  --terracotta-tint: #f5e8e1; /* soft terracotta surface, always with charcoal text */
+  --terracotta-line: #ebd3c8; /* border on a terracotta tint */
+  --charcoal-2: #3a3f3a; /* raised dark surfaces */
+  --on-dark-muted: #e4e2da; /* secondary text on charcoal */
+  --border: #dedacf;
+  --neutral-bar: #8a8e86; /* idle, uncoloured indicator */
+  --chart-3: #a8ad9f;
+  --chart-4: #8a8e86;
 
   /* Semantic aliases used across the stylesheet */
-  --leaf: var(--espresso); /* historical name: brand dark */
-  --leaf-2: var(--espresso-2);
-  --leaf-3: var(--ivory-2);
   --paper: var(--ivory);
   --surface: var(--white);
   --ink: var(--charcoal);
-  --muted: #6a6259;
+  --muted: #5c625c;
   --line: var(--border);
-  --line-strong: #d4c9b9;
-  --accent: var(--caramel);
-  --accent-2: #ead3bb;
-  --berry: var(--caramel);
+  --line-strong: #c9c6bb;
 
   /* Functional status colours (same meaning in every interface) */
   --status-new: #2563eb;
@@ -51,9 +50,9 @@
   --r-sm: 8px;
   --r-md: 12px;
   --r-lg: 16px;
-  --shadow-1: 0 1px 2px rgba(53, 37, 31, 0.06);
-  --shadow-2: 0 8px 24px rgba(53, 37, 31, 0.12);
-  --focus: 0 0 0 2px var(--white), 0 0 0 4px var(--espresso);
+  --shadow-1: 0 1px 2px rgba(41, 45, 41, 0.06);
+  --shadow-2: 0 8px 24px rgba(41, 45, 41, 0.12);
+  --focus: 0 0 0 2px var(--white), 0 0 0 4px var(--charcoal);
   --gutter: clamp(16px, 4vw, 40px);
   --maxw: 1180px;
 }
@@ -140,7 +139,7 @@ p {
   position: absolute;
   left: 8px;
   top: -60px;
-  background: var(--accent-2);
+  background: var(--oat);
   color: var(--ink);
   padding: 10px 14px;
   border-radius: var(--r-sm);

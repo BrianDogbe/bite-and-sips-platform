@@ -12,7 +12,7 @@ import { OPTGROUP, OPT_LEGEND, OPT, QTY, QTY_BTN, QTY_OUT, PRICE, CART_LINE, MOD
 import { CheckoutProgress, CHECKOUT_STEPS, type CheckoutStep } from './CheckoutProgress';
 
 const SEG =
-  'min-h-11 cursor-pointer rounded-full border-0 bg-transparent px-[18px] font-[family-name:var(--font-body)] text-[0.98rem] font-bold leading-normal text-espresso aria-pressed:bg-espresso aria-pressed:text-white';
+  'min-h-11 cursor-pointer rounded-full border-0 bg-transparent px-[18px] font-[family-name:var(--font-body)] text-[0.98rem] font-bold leading-normal text-charcoal aria-pressed:bg-sage aria-pressed:text-white';
 import { ItemSheet } from './ItemSheet';
 import type { ClientMenuItem } from './types';
 import { C_DSP_COUNT, C_DSP_HEAD } from '@/components/ui';
@@ -827,7 +827,7 @@ export function Checkout({
               <h2 id="h-ful" ref={headingRef} tabIndex={-1} className="focus-visible:shadow-none">
                 Pickup or delivery
               </h2>
-              <div className="inline-flex gap-1 rounded-full bg-ivory-2 p-1" role="group" aria-label="Fulfillment">
+              <div className="inline-flex gap-1 rounded-full bg-oat p-1" role="group" aria-label="Fulfillment">
                 {ordering.pickupEnabled && (
                   <button type="button" className={SEG} aria-pressed={type === 'pickup'} onClick={() => setType('pickup')}>
                     <Icon name="store" size={18} /> Pickup
@@ -899,7 +899,7 @@ export function Checkout({
                           }}
                         />
                         {!areaPicked && matchAreas(areaQuery).length > 0 && (
-                          <ul id="area-list" role="listbox" className="m-0 mt-1 list-none rounded-xl border border-[var(--line-strong)] bg-white p-1 shadow-[0_8px_24px_rgba(53,37,31,0.12)]">
+                          <ul id="area-list" role="listbox" className="m-0 mt-1 list-none rounded-xl border border-[var(--line-strong)] bg-white p-1 shadow-[0_8px_24px_rgba(41,45,41,0.12)]">
                             {matchAreas(areaQuery).map((name) => (
                               <li key={name} role="option" aria-selected={false}>
                                 <button
@@ -999,7 +999,7 @@ export function Checkout({
                     )}
                     <div id="slot-times" className="grid grid-cols-[repeat(auto-fill,minmax(92px,1fr))] gap-2" role="group" aria-label="Available times">
                       {(slotsByDay.find(([k]) => k === activeDay)?.[1] ?? []).map((s) => (
-                        <button key={s.start} type="button" className="min-h-11 cursor-pointer rounded-[var(--r-sm)] border-[1.5px] border-[var(--line-strong)] bg-[var(--surface)] font-[family-name:var(--font-body)] text-[0.95rem] font-bold leading-normal aria-pressed:border-espresso aria-pressed:bg-espresso aria-pressed:text-white disabled:cursor-not-allowed disabled:line-through disabled:opacity-45" disabled={!s.available} aria-pressed={slot === s.start} onClick={() => setSlot(s.start)} aria-label={`${formatLocalTime(s.start, timezone)}${s.available ? '' : ', full'}`}>
+                        <button key={s.start} type="button" className="min-h-11 cursor-pointer rounded-[var(--r-sm)] border-[1.5px] border-[var(--line-strong)] bg-[var(--surface)] font-[family-name:var(--font-body)] text-[0.95rem] font-bold leading-normal aria-pressed:border-sage aria-pressed:bg-sage aria-pressed:text-white disabled:cursor-not-allowed disabled:line-through disabled:opacity-45" disabled={!s.available} aria-pressed={slot === s.start} onClick={() => setSlot(s.start)} aria-label={`${formatLocalTime(s.start, timezone)}${s.available ? '' : ', full'}`}>
                           {formatLocalTime(s.start, timezone)}
                         </button>
                       ))}

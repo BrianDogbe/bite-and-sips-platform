@@ -48,7 +48,7 @@ async function reconcileAction(attemptId: string, _p: ActionResult | null, fd: F
 
 function Row({ label, value, def, strong, neg }: { label: string; value: string; def?: string; strong?: boolean; neg?: boolean }) {
   return (
-    <tr className={strong ? '[.fin-table_tr&_td]:[background:var(--ivory-2)]' : undefined} title={def}>
+    <tr className={strong ? '[.fin-table_tr&_td]:[background:var(--oat)]' : undefined} title={def}>
       <td>
         {strong ? <strong>{label}</strong> : label}
         {def && <div className="small muted hidden [margin-top:4px] [max-width:62ch] [.fin-defs-toggle:checked_~_.fin-group_&]:block">{def}</div>}
@@ -143,15 +143,15 @@ export default async function Finance({ searchParams }: { searchParams: Promise<
           <p className={C_EMPTY_BOX}>No paid sales in this period yet.</p>
         ) : (
           <>
-            <div className="flex [height:22px] rounded-full overflow-hidden [background:var(--ivory-2)] [border:1px_solid_var(--line)]" role="img" aria-label="Costs and remaining contribution as a share of net paid sales">
-              {parts.map((x) => x.v > 0 && <span key={x.key} className={`[height:100%] [&.c1]:[background:var(--caramel-text)] [&.c2]:[background:var(--espresso-2)] [&.c3]:[background:#b98a5e] [&.c4]:[background:#8a7b70] [&.left]:[background:var(--sage-dark)] ${x.cls}`} style={{ width: pct(x.v) }} />)}
-              {left > 0 && <span className="[height:100%] [&.c1]:[background:var(--caramel-text)] [&.c2]:[background:var(--espresso-2)] [&.c3]:[background:#b98a5e] [&.c4]:[background:#8a7b70] [&.left]:[background:var(--sage-dark)] left" style={{ width: pct(left) }} />}
+            <div className="flex [height:22px] rounded-full overflow-hidden [background:var(--oat)] [border:1px_solid_var(--line)]" role="img" aria-label="Costs and remaining contribution as a share of net paid sales">
+              {parts.map((x) => x.v > 0 && <span key={x.key} className={`[height:100%] [&.c1]:[background:var(--terracotta)] [&.c2]:[background:var(--charcoal)] [&.c3]:[background:var(--chart-3)] [&.c4]:[background:var(--chart-4)] [&.left]:[background:var(--sage)] ${x.cls}`} style={{ width: pct(x.v) }} />)}
+              {left > 0 && <span className="[height:100%] [&.c1]:[background:var(--terracotta)] [&.c2]:[background:var(--charcoal)] [&.c3]:[background:var(--chart-3)] [&.c4]:[background:var(--chart-4)] [&.left]:[background:var(--sage)] left" style={{ width: pct(left) }} />}
             </div>
             <ul className="list-none [margin:18px_0_0] p-0 grid [grid-template-columns:repeat(auto-fit,_minmax(210px,_1fr))] [gap:12px_24px] [&_li]:grid [&_li]:[grid-template-columns:auto_1fr] [&_li]:[column-gap:10px] [&_li]:items-center [&_li_strong]:[grid-column:2] [&_li_strong]:[font-size:1.05rem]">
               {parts.map((x) => (
-                <li key={x.key}><i className={`[&.c1]:[background:var(--caramel-text)] [&.c2]:[background:var(--espresso-2)] [&.c3]:[background:#b98a5e] [&.c4]:[background:#8a7b70] [&.left]:[background:var(--sage-dark)] [width:12px] [height:12px] rounded-[50%] [grid-row:span_2] ${x.cls}`} /><span>{x.label}</span><strong className="tnum">{formatGHS(x.v)}</strong></li>
+                <li key={x.key}><i className={`[&.c1]:[background:var(--terracotta)] [&.c2]:[background:var(--charcoal)] [&.c3]:[background:var(--chart-3)] [&.c4]:[background:var(--chart-4)] [&.left]:[background:var(--sage)] [width:12px] [height:12px] rounded-[50%] [grid-row:span_2] ${x.cls}`} /><span>{x.label}</span><strong className="tnum">{formatGHS(x.v)}</strong></li>
               ))}
-              <li><i className="[&.c1]:[background:var(--caramel-text)] [&.c2]:[background:var(--espresso-2)] [&.c3]:[background:#b98a5e] [&.c4]:[background:#8a7b70] [&.left]:[background:var(--sage-dark)] [width:12px] [height:12px] rounded-[50%] [grid-row:span_2] left" /><span>Left over (estimate)</span><strong className="tnum">{formatGHS(left)}</strong></li>
+              <li><i className="[&.c1]:[background:var(--terracotta)] [&.c2]:[background:var(--charcoal)] [&.c3]:[background:var(--chart-3)] [&.c4]:[background:var(--chart-4)] [&.left]:[background:var(--sage)] [width:12px] [height:12px] rounded-[50%] [grid-row:span_2] left" /><span>Left over (estimate)</span><strong className="tnum">{formatGHS(left)}</strong></li>
             </ul>
           </>
         )}
@@ -161,7 +161,7 @@ export default async function Finance({ searchParams }: { searchParams: Promise<
           <input type="checkbox" id="fin-defs" className="fin-defs-toggle sr-only" />
           <div className="flex items-center justify-between [gap:12px] [margin-bottom:16px] [&_h2]:m-0 fin-summary-head">
             <h2>Summary</h2>
-            <label htmlFor="fin-defs" className="btn sm ghost [.fin-defs-toggle:focus-visible_~_.fin-summary-head_&]:[background:var(--ivory-2)] [.fin-defs-toggle:focus-visible_~_.fin-summary-head_&]:[border-color:var(--line-strong)] [.fin-defs-toggle:checked_~_.fin-summary-head_&]:[background:var(--ivory-2)] [.fin-defs-toggle:checked_~_.fin-summary-head_&]:[border-color:var(--line-strong)]">Explain each line</label>
+            <label htmlFor="fin-defs" className="btn sm ghost [.fin-defs-toggle:focus-visible_~_.fin-summary-head_&]:[background:var(--oat)] [.fin-defs-toggle:focus-visible_~_.fin-summary-head_&]:[border-color:var(--line-strong)] [.fin-defs-toggle:checked_~_.fin-summary-head_&]:[background:var(--oat)] [.fin-defs-toggle:checked_~_.fin-summary-head_&]:[border-color:var(--line-strong)]">Explain each line</label>
           </div>
           <Group title="Sales">
             <Row label="Gross order value" value={formatGHS(s.grossOrderValue)} def={D.grossOrderValue} />
@@ -225,7 +225,7 @@ export default async function Finance({ searchParams }: { searchParams: Promise<
           <div className={C_DSP_HEAD}>
             <h2>Payments in this period <span className={C_DSP_COUNT}>{payments.length}</span></h2>
           </div>
-          <div className="grid [grid-template-columns:repeat(3,_minmax(0,_1fr))] [gap:16px] [margin:4px_0_20px] [&_>_div]:grid [&_>_div]:[gap:2px] [&_>_div]:[padding:14px_18px] [&_>_div]:[border:1px_solid_var(--line)] [&_>_div]:[border-radius:var(--r-md)] [&_>_div]:[background:var(--ivory-2)] [&_strong]:[font-size:1.4rem] max-[700px]:[grid-template-columns:1fr]">
+          <div className="grid [grid-template-columns:repeat(3,_minmax(0,_1fr))] [gap:16px] [margin:4px_0_20px] [&_>_div]:grid [&_>_div]:[gap:2px] [&_>_div]:[padding:14px_18px] [&_>_div]:[border:1px_solid_var(--line)] [&_>_div]:[border-radius:var(--r-md)] [&_>_div]:[background:var(--oat)] [&_strong]:[font-size:1.4rem] max-[700px]:[grid-template-columns:1fr]">
             <div><span className="muted small">Received</span><strong className="tnum">{formatGHS(okPay.reduce((a, x) => a + x.amountPesewas, 0))}</strong><span className="small muted">{okPay.length} payment(s)</span></div>
             <div><span className="muted small">Awaiting payment</span><strong className="tnum">{pendingPay.length}</strong><span className="small muted">{formatGHS(pendingPay.reduce((a, x) => a + x.amountPesewas, 0))}</span></div>
             <div><span className="muted small">Failed</span><strong className="tnum">{failedPay.length}</strong><span className="small muted">{formatGHS(failedPay.reduce((a, x) => a + x.amountPesewas, 0))}</span></div>

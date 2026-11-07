@@ -5,7 +5,7 @@ body:has(.checkout-grid) {
   max-width: 100%;
 }
 body:has(.rider-app) {
-  background: var(--ivory-2);
+  background: var(--oat);
 }
 /* inputs: 16px stops iOS Safari zooming the page on focus */
 @media (max-width: 760px) {

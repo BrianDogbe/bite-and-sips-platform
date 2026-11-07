@@ -42,7 +42,7 @@ Direct ordering from Bite & Sips itself, with no app commission. It should feel 
 ## Brand Commitments
 
 - Name: Bite & Sips.
-- Keep the brand palette: espresso, ivory, sage, caramel (values and status colours in `docs/DESIGN.md`).
+- Keep the brand palette: warm ivory, oat cream, muted sage, soft charcoal, muted terracotta and white (values and status colours in `docs/DESIGN.md`).
 - Voice: warm and personal, plain and direct. Copy explains what happens next and never overclaims.
 - The logo (`src/components/BrandMark.tsx`) is a placeholder until the owner supplies a final file.
 

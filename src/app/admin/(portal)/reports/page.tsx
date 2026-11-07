@@ -19,7 +19,7 @@ function Bars({ rows, label, value, fmt = String }: { rows: Record<string, unkno
       {rows.map((r, i) => (
         <div key={i} className="grid [grid-template-columns:96px_1fr_96px] [gap:14px] items-center max-[700px]:[grid-template-columns:70px_1fr_80px] max-[700px]:[gap:8px]">
           <span className="small">{String(r[label])}</span>
-          <div className="[height:10px] [background:var(--leaf-3)] rounded-full overflow-hidden [&_>_span]:block [&_>_span]:[height:100%] [&_>_span]:[background:var(--leaf)]" aria-hidden="true"><span style={{ width: `${((Number(r[value]) || 0) / max) * 100}%` }} /></div>
+          <div className="[height:10px] [background:var(--oat)] rounded-full overflow-hidden [&_>_span]:block [&_>_span]:[height:100%] [&_>_span]:[background:var(--sage)]" aria-hidden="true"><span style={{ width: `${((Number(r[value]) || 0) / max) * 100}%` }} /></div>
           <span className="small tnum text-right">{fmt(Number(r[value]) || 0)}</span>
         </div>
       ))}
@@ -29,7 +29,7 @@ function Bars({ rows, label, value, fmt = String }: { rows: Record<string, unkno
 
 function Stat({ label, value, note }: { label: string; value: string; note?: string }) {
   return (
-    <div className="grid [gap:4px] [padding:16px_18px] [border:1px_solid_var(--line)] [border-radius:var(--r-md)] [background:var(--ivory-2)] [&_strong]:[font-size:1.4rem]">
+    <div className="grid [gap:4px] [padding:16px_18px] [border:1px_solid_var(--line)] [border-radius:var(--r-md)] [background:var(--oat)] [&_strong]:[font-size:1.4rem]">
       <span className="font-bold [font-size:0.9rem]">{label}</span>
       <strong className="tnum">{value}</strong>
       {note && <span className="small muted">{note}</span>}

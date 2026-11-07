@@ -283,8 +283,8 @@ export function RiderApp({ name, timezone, roleLabel = 'Rider' }: { name: string
   const staleData = lastSuccess ? Date.now() - lastSuccess > 60000 : true;
 
   return (
-    <div className="[--font-display:var(--font-body)] [background:var(--ivory)] [min-height:100dvh] [padding-bottom:32px] [font-size:1.05rem] [&_h1]:font-extrabold [&_h1]:[letter-spacing:-0.01em] [&_h2]:font-extrabold [&_h2]:[letter-spacing:-0.01em] [&_h3]:font-extrabold [&_h3]:[letter-spacing:-0.01em] [max-width:480px] [margin:0_auto] [min-height:100dvh] [padding-bottom:calc(92px_+_env(safe-area-inset-bottom))] [font-size:1rem] [box-shadow:0_0_0_1px_var(--line)] [&_.job]:[margin:12px_14px] [&_.job]:[border-radius:18px] [&_.job]:[box-shadow:0_4px_14px_rgba(53,_37,_31,_.07)] [&_.empty]:[margin:24px_14px] rider-app">
-      <header className="sticky [top:0] [z-index:20] flex items-center justify-between [gap:12px] [padding:12px_14px] [background:var(--espresso)] [color:#fff]">
+    <div className="[--font-display:var(--font-body)] [background:var(--ivory)] [min-height:100dvh] [padding-bottom:32px] [font-size:1.05rem] [&_h1]:font-extrabold [&_h1]:[letter-spacing:-0.01em] [&_h2]:font-extrabold [&_h2]:[letter-spacing:-0.01em] [&_h3]:font-extrabold [&_h3]:[letter-spacing:-0.01em] [max-width:480px] [margin:0_auto] [min-height:100dvh] [padding-bottom:calc(92px_+_env(safe-area-inset-bottom))] [font-size:1rem] [box-shadow:0_0_0_1px_var(--line)] [&_.job]:[margin:12px_14px] [&_.job]:[border-radius:18px] [&_.job]:[box-shadow:0_4px_14px_rgba(41,_45,_41,_.07)] [&_.empty]:[margin:24px_14px] rider-app">
+      <header className="sticky [top:0] [z-index:20] flex items-center justify-between [gap:12px] [padding:12px_14px] [background:var(--charcoal)] [color:#fff]">
         <div className="relative [min-width:0]" ref={menuRef}>
           <button type="button" className="flex items-center [gap:10px] [padding:4px_8px_4px_4px] border-0 rounded-full bg-transparent [color:#fff] [font:inherit] text-left cursor-pointer [max-width:100%] hover:[background:rgba(255,_255,_255,_.12)] aria-expanded:[background:rgba(255,_255,_255,_.12)] rt-user" aria-haspopup="menu" aria-expanded={menuOpen} onClick={() => setMenuOpen((o) => !o)}>
             <span className={C_SIDE_AVATAR} aria-hidden="true">{name.trim().charAt(0).toUpperCase()}</span>
@@ -315,7 +315,7 @@ export function RiderApp({ name, timezone, roleLabel = 'Rider' }: { name: string
               {signedOut ? 'Signed out' : status === 'live' && !staleData ? 'Connected' : staleData ? 'Connection problem' : 'Reconnecting…'}
             </span>
           </div>
-          <button className="relative [width:76px] [height:44px] rounded-full border-0 [background:#6b635b] cursor-pointer flex-none [&::after]:[content:''] [&::after]:absolute [&::after]:[top:4px] [&::after]:[left:4px] [&::after]:[width:36px] [&::after]:[height:36px] [&::after]:rounded-[50%] [&::after]:[background:#fff] [&::after]:[transition:transform_0.15s] aria-checked:[background:var(--status-ready)] [&[aria-checked=true]::after]:[transform:translateX(32px)]" role="switch" aria-checked={!!onDuty} aria-label="On duty" onClick={toggleDuty} disabled={onDuty === null} />
+          <button className="relative [width:76px] [height:44px] rounded-full border-0 [background:var(--muted)] cursor-pointer flex-none [&::after]:[content:''] [&::after]:absolute [&::after]:[top:4px] [&::after]:[left:4px] [&::after]:[width:36px] [&::after]:[height:36px] [&::after]:rounded-[50%] [&::after]:[background:#fff] [&::after]:[transition:transform_0.15s] aria-checked:[background:var(--status-ready)] [&[aria-checked=true]::after]:[transform:translateX(32px)]" role="switch" aria-checked={!!onDuty} aria-label="On duty" onClick={toggleDuty} disabled={onDuty === null} />
         </div>
       </header>
 
@@ -350,7 +350,7 @@ export function RiderApp({ name, timezone, roleLabel = 'Rider' }: { name: string
         <>
           {/* Earnings stay out of the way during a delivery; the Earnings tab still has them. */}
           {data?.stats && !activeAccepted && (
-            <section className="[margin:14px] [padding:18px] grid [gap:14px] [background:var(--espresso)] [color:#fff] [border-radius:20px] [box-shadow:0_10px_24px_rgba(53,_37,_31,_.18)]" aria-label="Today">
+            <section className="[margin:14px] [padding:18px] grid [gap:14px] [background:var(--charcoal)] [color:#fff] [border-radius:20px] [box-shadow:0_10px_24px_rgba(41,_45,_41,_.18)]" aria-label="Today">
               <div className="grid [gap:2px] [&_span]:[font-size:.78rem] [&_span]:font-bold [&_span]:[letter-spacing:.08em] [&_span]:uppercase [&_span]:[color:rgba(255,_255,_255,_.7)] [&_strong]:[font-size:2.1rem] [&_strong]:[line-height:1.1]">
                 <span>Earned today</span>
                 <strong>{formatGHS(data.stats.today.feePesewas)}</strong>
@@ -366,7 +366,7 @@ export function RiderApp({ name, timezone, roleLabel = 'Rider' }: { name: string
                 </div>
               </div>
               {data.stats.cashToHandInPesewas > 0 && (
-                <button type="button" className="flex items-center [gap:10px] [width:100%] [padding:11px_14px] border-0 [border-radius:12px] [background:var(--caramel-tint)] [color:var(--caramel-text)] [font:inherit] [&]:font-bold text-left cursor-pointer [&_span]:flex-1" onClick={() => setTab('earnings')}>
+                <button type="button" className="flex items-center [gap:10px] [width:100%] [padding:11px_14px] border-0 [border-radius:12px] [background:var(--terracotta-tint)] [color:var(--charcoal)] [font:inherit] [&]:font-bold text-left cursor-pointer [&_span]:flex-1" onClick={() => setTab('earnings')}>
                   <Icon name="wallet" size={18} />
                   <span>Cash to hand in</span>
                   <strong>{formatGHS(data.stats.cashToHandInPesewas)}</strong>
@@ -404,7 +404,7 @@ export function RiderApp({ name, timezone, roleLabel = 'Rider' }: { name: string
                   <span className={`badge ${a.assignmentStatus === 'offered' ? 'warn' : 'info'}`}>{a.assignmentStatus === 'offered' ? 'New offer' : FULFILLMENT_STATUS_LABELS[fs] ?? fs}</span>
                 </div>
                 {a.assignmentStatus === 'accepted' && (
-                  <ol className="list-none m-0 [padding:0_16px_14px] grid [grid-template-columns:repeat(4,_1fr)] [gap:4px] [border-bottom:1px_solid_var(--line)] [&_li]:relative [&_li]:grid [&_li]:[justify-items:center] [&_li]:[gap:6px] [&_li]:[padding-top:2px] [&_li]:[font-size:.875rem] [&_li]:[line-height:1.2] [&_li]:font-semibold [&_li]:text-center [&_li]:[color:var(--muted)] [&_li_span]:relative [&_li_span]:[z-index:1] [&_li_span]:[width:14px] [&_li_span]:[height:14px] [&_li_span]:rounded-[50%] [&_li_span]:[background:#fff] [&_li_span]:[border:2px_solid_var(--line-strong)] [&_li::before]:[content:''] [&_li::before]:absolute [&_li::before]:[top:9px] [&_li::before]:[right:50%] [&_li::before]:[width:100%] [&_li::before]:[height:2px] [&_li::before]:[background:var(--line-strong)] [&_li:first-child::before]:hidden [&_li.done_span]:[background:var(--sage-dark)] [&_li.done_span]:[border-color:var(--sage-dark)] [&_li.done::before]:[background:var(--sage-dark)] [&_li.now::before]:[background:var(--sage-dark)] [&&_li.now_span]:[background:#fff] [&_li.now_span]:[border-color:var(--sage-dark)] [&_li.now_span]:[box-shadow:0_0_0_4px_var(--sage-tint)] [&_li.now]:[color:var(--ink)] [&_li.done]:[color:var(--ink)]" aria-label="Progress">
+                  <ol className="list-none m-0 [padding:0_16px_14px] grid [grid-template-columns:repeat(4,_1fr)] [gap:4px] [border-bottom:1px_solid_var(--line)] [&_li]:relative [&_li]:grid [&_li]:[justify-items:center] [&_li]:[gap:6px] [&_li]:[padding-top:2px] [&_li]:[font-size:.875rem] [&_li]:[line-height:1.2] [&_li]:font-semibold [&_li]:text-center [&_li]:[color:var(--muted)] [&_li_span]:relative [&_li_span]:[z-index:1] [&_li_span]:[width:14px] [&_li_span]:[height:14px] [&_li_span]:rounded-[50%] [&_li_span]:[background:#fff] [&_li_span]:[border:2px_solid_var(--line-strong)] [&_li::before]:[content:''] [&_li::before]:absolute [&_li::before]:[top:9px] [&_li::before]:[right:50%] [&_li::before]:[width:100%] [&_li::before]:[height:2px] [&_li::before]:[background:var(--line-strong)] [&_li:first-child::before]:hidden [&_li.done_span]:[background:var(--sage)] [&_li.done_span]:[border-color:var(--sage)] [&_li.done::before]:[background:var(--sage)] [&_li.now::before]:[background:var(--sage)] [&&_li.now_span]:[background:#fff] [&_li.now_span]:[border-color:var(--sage)] [&_li.now_span]:[box-shadow:0_0_0_4px_var(--sage-tint)] [&_li.now]:[color:var(--ink)] [&_li.done]:[color:var(--ink)]" aria-label="Progress">
                     {STEPS.map((label, i) => (
                       <li key={label} className={i < stepIndex(fs) ? 'done' : i === stepIndex(fs) ? 'now' : ''}>
                         <span aria-hidden="true" />
@@ -425,7 +425,7 @@ export function RiderApp({ name, timezone, roleLabel = 'Rider' }: { name: string
                     <>
                       <div className="relative grid [gap:16px] [&::before]:[content:''] [&::before]:absolute [&::before]:[left:6px] [&::before]:[top:16px] [&::before]:[bottom:16px] [&::before]:[border-left:2px_dashed_var(--line-strong)]">
                         <div className="relative flex items-start [gap:12px]">
-                          <span className="flex-none [width:14px] [height:14px] [margin-top:4px] rounded-[50%] [background:#fff] [border:3px_solid_var(--sage-dark)] [z-index:1] [&.drop]:[border-color:var(--caramel-text)] [&.drop]:[background:var(--caramel-text)] pick" aria-hidden="true" />
+                          <span className="flex-none [width:14px] [height:14px] [margin-top:4px] rounded-[50%] [background:#fff] [border:3px_solid_var(--sage)] [z-index:1] [&.drop]:[border-color:var(--charcoal)] [&.drop]:[background:var(--charcoal)] pick" aria-hidden="true" />
                           <div className="grid [gap:1px] [min-width:0] flex-1 job-stop-text">
                             <span className="small muted">Pick up</span>
                             <strong className="[font-size:1.15rem] font-bold [.job-stop-text_&]:[font-size:1.02rem]">{r?.name}</strong>
@@ -439,7 +439,7 @@ export function RiderApp({ name, timezone, roleLabel = 'Rider' }: { name: string
                           )}
                         </div>
                         <div className="relative flex items-start [gap:12px]">
-                          <span className="flex-none [width:14px] [height:14px] [margin-top:4px] rounded-[50%] [background:#fff] [border:3px_solid_var(--sage-dark)] [z-index:1] [&.drop]:[border-color:var(--caramel-text)] [&.drop]:[background:var(--caramel-text)] drop" aria-hidden="true" />
+                          <span className="flex-none [width:14px] [height:14px] [margin-top:4px] rounded-[50%] [background:#fff] [border:3px_solid_var(--sage)] [z-index:1] [&.drop]:[border-color:var(--charcoal)] [&.drop]:[background:var(--charcoal)] drop" aria-hidden="true" />
                           <div className="grid [gap:1px] [min-width:0] flex-1 job-stop-text">
                             <span className="small muted">Drop off · {a.customerName}</span>
                             <strong className="[font-size:1.15rem] font-bold [.job-stop-text_&]:[font-size:1.02rem]">{a.addressLine}</strong>
@@ -594,13 +594,13 @@ export function RiderApp({ name, timezone, roleLabel = 'Rider' }: { name: string
           ) : (
             <>
               {([['Today', data.stats.today], ['This week', data.stats.week], ['This month', data.stats.month]] as [string, Period][]).map(([label, p]) => (
-                <div key={label} className="grid [gap:2px] [padding:14px_16px] [background:#fff] [border:1px_solid_var(--line)] [border-radius:14px] [&_strong]:[font-size:1.6rem] [&_strong]:[color:var(--espresso)] [&.cash]:[background:var(--caramel-tint)] [&.cash]:[border-color:transparent] [&.cash_strong]:[color:var(--caramel-text)]">
+                <div key={label} className="grid [gap:2px] [padding:14px_16px] [background:#fff] [border:1px_solid_var(--line)] [border-radius:14px] [&_strong]:[font-size:1.6rem] [&_strong]:[color:var(--charcoal)] [&.cash]:[background:var(--terracotta-tint)] [&.cash]:[border-color:transparent] [&.cash_strong]:[color:var(--charcoal)]">
                   <span className="[font-size:.78rem] font-bold [letter-spacing:.06em] uppercase [color:var(--muted)]">{label}</span>
                   <strong>{formatGHS(p.feePesewas)}</strong>
                   <span className="small muted">{p.deliveries} {p.deliveries === 1 ? 'delivery' : 'deliveries'} completed</span>
                 </div>
               ))}
-              <div className="grid [gap:2px] [padding:14px_16px] [background:#fff] [border:1px_solid_var(--line)] [border-radius:14px] [&_strong]:[font-size:1.6rem] [&_strong]:[color:var(--espresso)] [&.cash]:[background:var(--caramel-tint)] [&.cash]:[border-color:transparent] [&.cash_strong]:[color:var(--caramel-text)] cash">
+              <div className="grid [gap:2px] [padding:14px_16px] [background:#fff] [border:1px_solid_var(--line)] [border-radius:14px] [&_strong]:[font-size:1.6rem] [&_strong]:[color:var(--charcoal)] [&.cash]:[background:var(--terracotta-tint)] [&.cash]:[border-color:transparent] [&.cash_strong]:[color:var(--charcoal)] cash">
                 <span className="[font-size:.78rem] font-bold [letter-spacing:.06em] uppercase [color:var(--muted)]">Cash to hand in</span>
                 <strong>{formatGHS(data.stats.cashToHandInPesewas)}</strong>
                 <span className="small muted">Cash you collected from customers and have not yet given to the restaurant.</span>
@@ -616,14 +616,14 @@ export function RiderApp({ name, timezone, roleLabel = 'Rider' }: { name: string
           <section className="grid [justify-items:center] [gap:4px] [padding:22px_16px] [background:#fff] [border:1px_solid_var(--line)] [border-radius:18px] text-center [&_strong]:[font-size:1.15rem]">
             <span className={`${C_SIDE_AVATAR} [width:64px] [height:64px] [font-size:1.5rem] [margin-bottom:6px]`} aria-hidden="true">{name.trim().charAt(0).toUpperCase()}</span>
             <strong>{data?.stats.profile.fullName ?? name}</strong>
-            <span className="[padding:3px_12px] rounded-full [background:var(--sage-tint)] [color:var(--sage-dark)] [font-size:.8rem] font-bold">{roleLabel}</span>
-            <span className={`[padding:3px_12px] rounded-full [background:var(--ivory-2)] [color:var(--muted)] [font-size:.8rem] font-bold [&.on]:[background:var(--sage-tint)] [&.on]:[color:var(--sage-dark)] ${onDuty ? 'on' : ''}`}>{onDuty ? 'On duty now' : 'Off duty'}</span>
+            <span className="[padding:3px_12px] rounded-full [background:var(--sage-tint)] [color:var(--sage-deep)] [font-size:.8rem] font-bold">{roleLabel}</span>
+            <span className={`[padding:3px_12px] rounded-full [background:var(--oat)] [color:var(--muted)] [font-size:.8rem] font-bold [&.on]:[background:var(--sage-tint)] [&.on]:[color:var(--sage-deep)] ${onDuty ? 'on' : ''}`}>{onDuty ? 'On duty now' : 'Off duty'}</span>
             {data?.stats && <span className="small muted">Member since {formatLocalDate(data.stats.profile.memberSince, timezone)}</span>}
           </section>
           {data?.stats && (
             <section className={C_RP_GROUP} aria-label="Your numbers">
               <h2>Your numbers</h2>
-              <div className="grid [grid-template-columns:1fr_1fr] [gap:1px] [background:var(--line)] [border-top:1px_solid_var(--line)] [&_>_div]:grid [&_>_div]:[gap:2px] [&_>_div]:[padding:14px_16px] [&_>_div]:[background:#fff] [&_strong]:[font-size:1.25rem] [&_strong]:[color:var(--espresso)] [&_span]:[font-size:.8rem] [&_span]:[color:var(--muted)]">
+              <div className="grid [grid-template-columns:1fr_1fr] [gap:1px] [background:var(--line)] [border-top:1px_solid_var(--line)] [&_>_div]:grid [&_>_div]:[gap:2px] [&_>_div]:[padding:14px_16px] [&_>_div]:[background:#fff] [&_strong]:[font-size:1.25rem] [&_strong]:[color:var(--charcoal)] [&_span]:[font-size:.8rem] [&_span]:[color:var(--muted)]">
                 <div><strong>{data.stats.lifetime.deliveries}</strong><span>Deliveries completed</span></div>
                 <div><strong>{formatGHS(data.stats.lifetime.feePesewas)}</strong><span>Total earned</span></div>
                 <div><strong>{data.stats.lifetime.completionRate != null ? `${data.stats.lifetime.completionRate}%` : '–'}</strong><span>Delivered successfully</span></div>
@@ -658,7 +658,7 @@ export function RiderApp({ name, timezone, roleLabel = 'Rider' }: { name: string
           <section className={C_RP_GROUP} aria-label="Settings">
             <h2>Settings</h2>
             <button type="button" className="flex items-center [gap:12px] [width:100%] [padding:13px_16px] border-0 [&]:[border-top:1px_solid_var(--line)] bg-transparent [color:var(--ink)] [font:inherit] text-left no-underline cursor-pointer hover:[background:var(--ivory)]" onClick={() => setSheet('password')}>
-              <span className="grid place-items-center flex-none [width:40px] [height:40px] [border-radius:12px] [background:var(--sage-tint)] [color:var(--sage-dark)]"><Icon name="shield" size={20} /></span>
+              <span className="grid place-items-center flex-none [width:40px] [height:40px] [border-radius:12px] [background:var(--sage-tint)] [color:var(--sage-deep)]"><Icon name="shield" size={20} /></span>
               <span className="grid flex-1 [min-width:0] [line-height:1.3] [&_span]:[font-size:.84rem] [&_span]:[color:var(--muted)]">
                 <strong>Change password</strong>
                 <span>Keep your account secure</span>
@@ -667,7 +667,7 @@ export function RiderApp({ name, timezone, roleLabel = 'Rider' }: { name: string
             </button>
             {r?.phone && (
               <a className="flex items-center [gap:12px] [width:100%] [padding:13px_16px] border-0 [&]:[border-top:1px_solid_var(--line)] bg-transparent [color:var(--ink)] [font:inherit] text-left no-underline cursor-pointer hover:[background:var(--ivory)]" href={`tel:${r.phone}`}>
-                <span className="grid place-items-center flex-none [width:40px] [height:40px] [border-radius:12px] [background:var(--sage-tint)] [color:var(--sage-dark)]"><Icon name="phone" size={20} /></span>
+                <span className="grid place-items-center flex-none [width:40px] [height:40px] [border-radius:12px] [background:var(--sage-tint)] [color:var(--sage-deep)]"><Icon name="phone" size={20} /></span>
                 <span className="grid flex-1 [min-width:0] [line-height:1.3] [&_span]:[font-size:.84rem] [&_span]:[color:var(--muted)]">
                   <strong>Call the restaurant</strong>
                   <span>{r.phone}</span>
@@ -682,11 +682,11 @@ export function RiderApp({ name, timezone, roleLabel = 'Rider' }: { name: string
       )}
 
       {sheet === 'password' && (
-        <div className="fixed [inset:0] [z-index:60] flex items-end justify-center [background:rgba(53,_37,_31,_.45)]" onClick={() => setSheet(null)}>
-          <div className="[width:100%] [max-width:480px] grid [gap:14px] [padding:18px_18px_calc(20px_+_env(safe-area-inset-bottom))] [background:#fff] [border-radius:22px_22px_0_0] [box-shadow:0_-10px_30px_rgba(53,_37,_31,_.2)] [@media(max-height:480px)_and_(orientation:landscape)]:[max-height:92vh] [@media(max-height:480px)_and_(orientation:landscape)]:overflow-y-auto" role="dialog" aria-modal="true" aria-label="Change password" onClick={(e) => e.stopPropagation()}>
+        <div className="fixed [inset:0] [z-index:60] flex items-end justify-center [background:rgba(41,_45,_41,_.45)]" onClick={() => setSheet(null)}>
+          <div className="[width:100%] [max-width:480px] grid [gap:14px] [padding:18px_18px_calc(20px_+_env(safe-area-inset-bottom))] [background:#fff] [border-radius:22px_22px_0_0] [box-shadow:0_-10px_30px_rgba(41,_45,_41,_.2)] [@media(max-height:480px)_and_(orientation:landscape)]:[max-height:92vh] [@media(max-height:480px)_and_(orientation:landscape)]:overflow-y-auto" role="dialog" aria-modal="true" aria-label="Change password" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between [&_h2]:m-0 [&_h2]:[font-size:1.15rem]">
               <h2>Change password</h2>
-              <button type="button" className="[width:36px] [height:36px] border-0 rounded-[50%] [background:var(--ivory-2)] [font-size:1.4rem] [line-height:1] cursor-pointer [color:var(--ink)]" aria-label="Close" onClick={() => setSheet(null)}>×</button>
+              <button type="button" className="[width:36px] [height:36px] border-0 rounded-[50%] [background:var(--oat)] [font-size:1.4rem] [line-height:1] cursor-pointer [color:var(--ink)]" aria-label="Close" onClick={() => setSheet(null)}>×</button>
             </div>
             <div className="field">
               <label htmlFor="rp-cur">Current password</label>
@@ -740,10 +740,10 @@ export function RiderApp({ name, timezone, roleLabel = 'Rider' }: { name: string
         </div>
       )}
 
-      <nav className="fixed [bottom:0] [left:50%] [transform:translateX(-50%)] [width:100%] [max-width:480px] [z-index:30] grid [grid-template-columns:repeat(4,_1fr)] [padding:8px_8px_calc(8px_+_env(safe-area-inset-bottom))] [background:#fff] [border-top:1px_solid_var(--line)] [box-shadow:0_-6px_20px_rgba(53,_37,_31,_.08)] [&_button]:grid [&_button]:[justify-items:center] [&_button]:[gap:3px] [&_button]:[padding:6px_4px] [&_button]:border-0 [&_button]:bg-transparent [&_button]:[font:inherit] [&]:[&_button]:[font-size:.875rem] [&]:[&_button]:font-bold [&_button]:[color:var(--muted)] [&_button]:cursor-pointer [&_button]:[border-radius:12px] [&_button[aria-current=page]]:[color:var(--espresso)] [@media(max-height:480px)_and_(orientation:landscape)]:[padding-top:4px] [@media(max-height:480px)_and_(orientation:landscape)]:[padding-bottom:calc(4px_+_env(safe-area-inset-bottom))] rider-nav" aria-label="Rider app">
+      <nav className="fixed [bottom:0] [left:50%] [transform:translateX(-50%)] [width:100%] [max-width:480px] [z-index:30] grid [grid-template-columns:repeat(4,_1fr)] [padding:8px_8px_calc(8px_+_env(safe-area-inset-bottom))] [background:#fff] [border-top:1px_solid_var(--line)] [box-shadow:0_-6px_20px_rgba(41,_45,_41,_.08)] [&_button]:grid [&_button]:[justify-items:center] [&_button]:[gap:3px] [&_button]:[padding:6px_4px] [&_button]:border-0 [&_button]:bg-transparent [&_button]:[font:inherit] [&]:[&_button]:[font-size:.875rem] [&]:[&_button]:font-bold [&_button]:[color:var(--muted)] [&_button]:cursor-pointer [&_button]:[border-radius:12px] [&_button[aria-current=page]]:[color:var(--charcoal)] [@media(max-height:480px)_and_(orientation:landscape)]:[padding-top:4px] [@media(max-height:480px)_and_(orientation:landscape)]:[padding-bottom:calc(4px_+_env(safe-area-inset-bottom))] rider-nav" aria-label="Rider app">
         {([['jobs', 'Deliveries', 'bike'], ['earnings', 'Earnings', 'wallet'], ['history', 'History', 'clock'], ['profile', 'Profile', 'user']] as const).map(([k, label, icon]) => (
           <button key={k} type="button" aria-current={tab === k ? 'page' : undefined} onClick={() => setTab(k)}>
-            <span className="[.rider-nav_button[aria-current=page]_&]:[background:var(--sage-tint)] [.rider-nav_button[aria-current=page]_&]:[color:var(--sage-dark)] relative grid place-items-center [width:52px] [height:30px] rounded-full">
+            <span className="[.rider-nav_button[aria-current=page]_&]:[background:var(--sage-tint)] [.rider-nav_button[aria-current=page]_&]:[color:var(--sage-deep)] relative grid place-items-center [width:52px] [height:30px] rounded-full">
               <Icon name={icon} size={22} />
               {k === 'jobs' && (data?.assignments.length ?? 0) > 0 && <span className="absolute [top:-4px] [right:2px] [min-width:18px] [height:18px] [padding:0_5px] grid place-items-center rounded-full [background:var(--danger)] [color:#fff] [font-size:.66rem]">{data!.assignments.length}</span>}
             </span>
@@ -752,7 +752,7 @@ export function RiderApp({ name, timezone, roleLabel = 'Rider' }: { name: string
         ))}
       </nav>
       {toast && (
-        <div className={`fixed [left:50%] [bottom:18px] [transform:translateX(-50%)] [background:#fff] [color:#111] [padding:12px_18px] [border-radius:12px] font-bold [box-shadow:var(--shadow-2)] [z-index:60] [max-width:calc(100vw_-_32px)] [&.error]:[background:#ffdcd8] [&.error]:[color:#6a1610] [.rider-app_&]:[bottom:calc(96px_+_env(safe-area-inset-bottom))] ${toast.error ? 'error' : ''}`} role={toast.error ? 'alert' : 'status'}>
+        <div className={`fixed [left:50%] [bottom:18px] [transform:translateX(-50%)] [background:#fff] [color:var(--charcoal)] [padding:12px_18px] [border-radius:12px] font-bold [box-shadow:var(--shadow-2)] [z-index:60] [max-width:calc(100vw_-_32px)] [&.error]:[background:#ffdcd8] [&.error]:[color:#6a1610] [.rider-app_&]:[bottom:calc(96px_+_env(safe-area-inset-bottom))] ${toast.error ? 'error' : ''}`} role={toast.error ? 'alert' : 'status'}>
           {toast.msg}
         </div>
       )}

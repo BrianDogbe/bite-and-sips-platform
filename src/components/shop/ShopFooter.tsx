@@ -7,22 +7,22 @@ type Storefront = Awaited<ReturnType<typeof getStorefront>>;
 type Menu = Awaited<ReturnType<typeof getMenuForStorefront>>;
 
 const inner = 'w-full px-[clamp(20px,5vw,80px)]';
-const para = 'm-0 mb-3.5 leading-[1.6] text-[#e6ddcf]';
+const para = 'm-0 mb-3.5 leading-[1.6] text-on-dark-muted';
 const h3 =
-  "mb-[30px] mt-0 font-[family-name:var(--font-body)] text-[1.15rem] font-extrabold text-white after:mt-2 after:block after:h-[3px] after:w-11 after:bg-[repeating-linear-gradient(90deg,var(--caramel)_0_12px,transparent_12px_16px)] after:content-['']";
+  "mb-[30px] mt-0 font-[family-name:var(--font-body)] text-[1.15rem] font-extrabold text-white after:mt-2 after:block after:h-[3px] after:w-11 after:bg-[repeating-linear-gradient(90deg,var(--terracotta)_0_12px,transparent_12px_16px)] after:content-['']";
 const list = 'm-0 grid list-none gap-1 p-0';
 const contactList = 'm-0 grid list-none gap-3.5 p-0';
 const link =
-  "inline-flex min-h-11 items-center text-[#e6ddcf] no-underline hover:text-[var(--caramel)] before:mr-2.5 before:inline-block before:text-[#c9bfb2] before:content-['→'] hover:before:text-[var(--caramel)]";
-const plain = 'text-[#e6ddcf] no-underline hover:text-[var(--caramel)]';
+  "inline-flex min-h-11 items-center text-on-dark-muted no-underline hover:text-white before:mr-2.5 before:inline-block before:text-on-dark-muted before:content-['→'] hover:before:text-white";
+const plain = 'text-on-dark-muted no-underline hover:text-white';
 const soc =
-  'grid size-11 place-items-center rounded-full bg-white text-[0.95rem] text-espresso no-underline hover:bg-[var(--caramel)] hover:text-espresso';
-const ico = 'grid size-9 flex-none place-items-center rounded-full bg-[var(--caramel)] text-espresso';
+  'grid size-11 place-items-center rounded-full bg-white text-[0.95rem] text-charcoal no-underline hover:bg-oat hover:text-charcoal';
+const ico = 'grid size-9 flex-none place-items-center rounded-full bg-sage text-white';
 
 export function ShopFooter({ sf, menu }: { sf: Storefront; menu: Menu }) {
   const r = sf.restaurant;
   return (
-    <footer className="bg-espresso pt-[clamp(72px,9vw,120px)] text-[#e6ddcf]">
+    <footer className="bg-charcoal pt-[clamp(72px,9vw,120px)] text-on-dark-muted">
 
         <div className={inner}>
           <div className="grid grid-cols-1 gap-[clamp(40px,5vw,80px)] pb-[clamp(56px,7vw,96px)] min-[561px]:grid-cols-2 min-[1001px]:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
@@ -129,7 +129,7 @@ export function ShopFooter({ sf, menu }: { sf: Storefront; menu: Menu }) {
             </div>
           </div>
         </div>
-        <div className="bg-[var(--espresso-2)] py-[26px] text-[0.9rem]">
+        <div className="bg-[var(--charcoal-2)] py-[26px] text-[0.9rem]">
           <div className={`${inner} flex flex-wrap items-center justify-between gap-x-6 gap-y-3`}>
             <span>
               © {new Date().getFullYear()} {r.name}. All rights reserved.

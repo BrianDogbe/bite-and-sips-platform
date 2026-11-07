@@ -132,7 +132,7 @@ export function DispatchBoard({ timezone }: { timezone: string }) {
                       <tr
                         key={o.id}
                         aria-current={selected === o.id ? 'true' : undefined}
-                        className={`cursor-pointer aria-[current=true]:[background:#eef6f2] aria-[current=true]:[&>td:first-child]:[box-shadow:inset_4px_0_0_var(--sage-dark)]${o.needsAttention ? ' attention' : ''}`}
+                        className={`cursor-pointer aria-[current=true]:[background:var(--sage-tint)] aria-[current=true]:[&>td:first-child]:[box-shadow:inset_4px_0_0_var(--sage)]${o.needsAttention ? ' attention' : ''}`}
                         onClick={() => (setSelected(o.id), setMsg(null), setForm({}))}
                       >
                         <td>

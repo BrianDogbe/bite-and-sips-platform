@@ -14,22 +14,22 @@ import { ACTIVE_ORDER_STORE, ACTIVE_ORDER_EVENT } from './ShopHeader';
 
 const PK_LABEL = 'text-[0.8rem] uppercase tracking-[0.08em] opacity-75';
 const PK_VALUE = 'text-[length:clamp(1.6rem,6vw,2.2rem)] tracking-[0.06em] max-[380px]:tracking-[0.03em]';
-const PK_CARD = 'grid gap-1 rounded-[14px] bg-espresso p-[18px] text-center text-[#efe6d2]';
+const PK_CARD = 'grid gap-1 rounded-[14px] bg-charcoal p-[18px] text-center text-on-dark-muted';
 const PK_DT = 'text-[0.78rem] uppercase tracking-[0.06em] text-muted';
-const PK_DD = 'm-0 mt-0.5 font-semibold text-espresso';
+const PK_DD = 'm-0 mt-0.5 font-semibold text-charcoal';
 const PK_DD_SMALL = 'block font-normal text-muted';
 /** "Need help?" buttons: long labels wrap inside the panel instead of overflowing; icon and text stay centred together. */
 const HELP_BTN = 'btn block whitespace-normal py-2.5 text-center leading-[1.3]';
 
 /** Step circle + connector line for the progress bar in the header. */
 function stepCls(state: 'done' | 'current' | 'todo') {
-  const color = state === 'current' ? 'font-bold text-white' : state === 'done' ? 'text-[rgba(239,230,210,0.9)]' : 'text-[rgba(239,230,210,0.6)]';
-  const line = state === 'todo' ? 'before:bg-[rgba(239,230,210,0.25)]' : 'before:bg-[var(--caramel)]';
+  const color = state === 'current' ? 'font-bold text-white' : state === 'done' ? 'text-[rgba(255,255,255,0.9)]' : 'text-[rgba(255,255,255,0.6)]';
+  const line = state === 'todo' ? 'before:bg-[rgba(255,255,255,0.25)]' : 'before:bg-terracotta';
   return `relative flex flex-col items-center gap-1.5 text-center first:before:hidden before:absolute before:right-1/2 before:top-[11px] before:h-0.5 before:w-full before:content-[''] ${line} ${color}`;
 }
 function dotCls(state: 'done' | 'current' | 'todo') {
-  const look = state === 'current' ? 'border-[#efe6d2] bg-[#efe6d2] shadow-[0_0_0_4px_rgba(239,230,210,0.22)]' : state === 'done' ? 'border-[var(--caramel)] bg-[var(--caramel)]' : 'border-[rgba(239,230,210,0.4)] bg-espresso';
-  return `relative z-[1] grid size-6 place-items-center rounded-full border-2 text-[0.75rem] font-bold text-espresso ${look}`;
+  const look = state === 'current' ? 'border-on-dark-muted bg-on-dark-muted shadow-[0_0_0_4px_rgba(255,255,255,0.22)]' : state === 'done' ? 'border-terracotta bg-terracotta' : 'border-[rgba(255,255,255,0.4)] bg-charcoal';
+  return `relative z-[1] grid size-6 place-items-center rounded-full border-2 text-[0.75rem] font-bold text-charcoal ${look}`;
 }
 
 type View = TrackingView;
@@ -136,7 +136,7 @@ export function TrackOrder({ token, initial, fromPayment, retryPay }: { token: s
 
   return (
     <>
-      <section className="bg-espresso pb-9 pt-7 text-white [@media(max-height:480px)_and_(orientation:landscape)]:py-4">
+      <section className="bg-charcoal pb-9 pt-7 text-white [@media(max-height:480px)_and_(orientation:landscape)]:py-4">
         <div className="mx-auto w-full max-w-[var(--maxw)] px-[var(--gutter)]">
           <div className="row between">
             <p style={{ margin: 0 }}>
@@ -150,7 +150,7 @@ export function TrackOrder({ token, initial, fromPayment, retryPay }: { token: s
           <h1 className="font-[family-name:var(--font-display)] text-[length:clamp(2rem,6vw,3.4rem)] font-normal leading-[1.05] tracking-[-0.005em]" aria-live="polite" style={{ marginTop: 14 }}>
             {CUSTOMER_STAGE_LABELS[stage]}
           </h1>
-          <p style={{ color: '#efe6d2', marginBottom: 0 }}>
+          <p style={{ color: 'var(--on-dark-muted)', marginBottom: 0 }}>
             {stage === 'awaiting_payment' && 'Your order is reserved. Complete payment to send it to the kitchen.'}
             {stage === 'received' && 'The kitchen has your order.'}
             {stage === 'confirmed' && 'The kitchen has accepted your order.'}
@@ -216,7 +216,7 @@ export function TrackOrder({ token, initial, fromPayment, retryPay }: { token: s
           </section>
         )}
         {error && <p className="alert warn">{error}</p>}
-        {o.isTest && <p className="mb-3.5 mt-0 inline-block rounded-full bg-caramel-tint px-2.5 py-1 text-[0.8rem] font-semibold text-caramel">Test order · simulated payment</p>}
+        {o.isTest && <p className="mb-3.5 mt-0 inline-block rounded-full bg-terracotta-tint px-2.5 py-1 text-[0.8rem] font-semibold text-charcoal">Test order · simulated payment</p>}
         {fromPayment && o.status === 'pending_payment' && o.paymentStatus !== 'failed' && (
           <p className="alert info" role="status">
             We’re waiting for the payment provider to confirm your payment. This page updates automatically. Mobile Money approvals can take a minute.
@@ -366,7 +366,7 @@ export function TrackOrder({ token, initial, fromPayment, retryPay }: { token: s
                     {[...v.notifications].reverse().slice(0, showAllUpdates ? undefined : 3).map((n, i) => (
                       <li key={n.id} className={`relative pb-4 pl-3.5 last:pb-0 [overflow-wrap:anywhere] before:absolute before:-left-6 before:top-[5px] before:size-2.5 before:rounded-full before:border-2 before:content-[''] ${i === 0 ? 'before:border-sage before:bg-sage' : 'before:border-[var(--line-strong)] before:bg-ivory'}`}>
                         <div className="flex items-baseline justify-between gap-3 max-[380px]:flex-wrap max-[380px]:gap-x-3 max-[380px]:gap-y-0.5">
-                          <strong className="text-espresso">{n.title.replace(/\.$/, '')}</strong>
+                          <strong className="text-charcoal">{n.title.replace(/\.$/, '')}</strong>
                           <time className="tnum whitespace-nowrap text-[0.85rem] text-muted">{formatLocalTime(n.createdAt, tz)}</time>
                         </div>
                         <p className="m-0 mt-0.5 text-[0.92rem] leading-[1.4] text-muted">{n.body.replace(/Track( it)? here:? \S+|Track: \S+|tracking page: \S+/g, '').replace(/^Bite & Sips:\s*/, '').trim()}</p>
@@ -374,7 +374,7 @@ export function TrackOrder({ token, initial, fromPayment, retryPay }: { token: s
                     ))}
                   </ol>
                   {v.notifications.length > 3 && (
-                    <button type="button" className="mt-3 cursor-pointer border-0 bg-transparent p-0 font-semibold text-sage underline" onClick={() => setShowAllUpdates((x) => !x)}>
+                    <button type="button" className="mt-3 cursor-pointer border-0 bg-transparent p-0 font-semibold text-charcoal underline" onClick={() => setShowAllUpdates((x) => !x)}>
                       {showAllUpdates ? 'Show fewer' : `Show all ${v.notifications.length} updates`}
                     </button>
                   )}

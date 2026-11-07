@@ -69,7 +69,7 @@ export default async function Staff() {
                 const locked = s.roles.includes('owner') && !user.roles.includes('owner');
                 return (
                   <li key={s.id} className={`grid [grid-template-columns:48px_minmax(0,_1.3fr)_minmax(0,_1.2fr)_minmax(0,_1fr)_auto] [grid-template-areas:'av_info_roles_last_act'_'._more_more_more_more'] [gap:10px_18px] items-center [padding:20px_22px] [border:1px_solid_var(--line)] [border-radius:var(--r-md)] [background:var(--surface)] [&.inactive]:[opacity:0.7] max-[900px]:[grid-template-columns:48px_1fr_auto] max-[900px]:[grid-template-areas:'av_info_act'_'roles_roles_roles'_'last_last_last'_'more_more_more']${s.isActive ? '' : ' inactive'}`}>
-                    <span className="[grid-area:av] [width:44px] [height:44px] rounded-[50%] grid place-items-center [background:var(--espresso)] [color:var(--ivory)] font-extrabold" aria-hidden="true">{s.fullName.trim().charAt(0).toUpperCase()}</span>
+                    <span className="[grid-area:av] [width:44px] [height:44px] rounded-[50%] grid place-items-center [background:var(--charcoal)] [color:var(--white)] font-extrabold" aria-hidden="true">{s.fullName.trim().charAt(0).toUpperCase()}</span>
                     <div className="[grid-area:info] grid [gap:2px] [min-width:0] [overflow-wrap:anywhere]">
                       <strong>{s.fullName}</strong>
                       <span className="small muted">{s.email ?? s.phone}</span>

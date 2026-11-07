@@ -27,7 +27,7 @@ function Details({ data }: { data: unknown }) {
   const entries = Object.entries(data as Record<string, unknown>);
   if (entries.length === 0) return <span className="muted">–</span>;
   return (
-    <ul className="list-none m-0 p-0 flex flex-wrap [gap:6px] [max-width:460px] [&_li]:[font-size:0.8rem] [&_li]:[padding:4px_10px] [&_li]:rounded-full [&_li]:[background:var(--ivory-2)] [&_li]:[border:1px_solid_var(--line)] [&_li]:[overflow-wrap:anywhere]">
+    <ul className="list-none m-0 p-0 flex flex-wrap [gap:6px] [max-width:460px] [&_li]:[font-size:0.8rem] [&_li]:[padding:4px_10px] [&_li]:rounded-full [&_li]:[background:var(--oat)] [&_li]:[border:1px_solid_var(--line)] [&_li]:[overflow-wrap:anywhere]">
       {entries.map(([k, v]) => (
         <li key={k} title={typeof v === 'object' ? JSON.stringify(v) : String(v)}>
           <span className="muted">{k}</span> {short(v)}

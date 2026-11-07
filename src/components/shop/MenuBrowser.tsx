@@ -9,7 +9,7 @@ import { formatGHS } from '@/lib/money';
 import type { ClientCategory, ClientMenuItem } from './types';
 
 const CHIP =
-  'flex-none cursor-pointer whitespace-nowrap rounded-full border-[1.5px] border-[var(--border)] bg-white px-[18px] py-[9px] font-[family-name:var(--font-body)] text-base font-bold leading-normal text-espresso hover:border-espresso aria-pressed:border-espresso aria-pressed:bg-espresso aria-pressed:text-white';
+  'flex-none cursor-pointer whitespace-nowrap rounded-full border-[1.5px] border-[var(--border)] bg-white px-[18px] py-[9px] font-[family-name:var(--font-body)] text-base font-bold leading-normal text-charcoal hover:border-sage aria-pressed:border-sage aria-pressed:bg-sage aria-pressed:text-white';
 
 export function MenuBrowser({ categories, items, bestsellerIds, maxQty, initialItem }: { categories: ClientCategory[]; items: ClientMenuItem[]; bestsellerIds: number[]; maxQty: number; initialItem?: string | null }) {
   const [cat, setCat] = useState<number | 'all'>('all');
@@ -55,7 +55,7 @@ export function MenuBrowser({ categories, items, bestsellerIds, maxQty, initialI
       </div>
 
       {items.length > 0 && (
-        <nav className="sticky top-[65px] z-20 mx-[calc(clamp(20px,5vw,80px)*-1)] mt-[clamp(28px,4vw,44px)] border-b border-[var(--border)] bg-[rgba(247,242,233,0.96)] px-[clamp(20px,5vw,80px)] py-2.5 backdrop-blur-sm" aria-label="Menu categories">
+        <nav className="sticky top-[65px] z-20 mx-[calc(clamp(20px,5vw,80px)*-1)] mt-[clamp(28px,4vw,44px)] border-b border-[var(--border)] bg-[rgba(248,246,240,0.96)] px-[clamp(20px,5vw,80px)] py-2.5 backdrop-blur-sm" aria-label="Menu categories">
           <div className="flex flex-nowrap items-center gap-2 overflow-x-auto [scrollbar-width:none] [justify-content:safe_center]">
             <button type="button" className={CHIP} aria-pressed={cat === 'all'} onClick={() => setCat('all')}>
               All
