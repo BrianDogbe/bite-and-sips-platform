@@ -14,6 +14,14 @@ The whole platform is **one Next.js application** backed by **one PostgreSQL dat
 
 All four interfaces read and write the same records through the same server-side business rules. Order, payment, kitchen and fulfilment states are tracked separately.
 
+## Screenshots
+
+<img width="1705" height="894" alt="Screenshot 2026-12-02 210040" src="https://github.com/user-attachments/assets/2b9f3827-db69-4170-a840-3da187789411" />
+<img width="1734" height="896" alt="Screenshot 2026-12-02 205917" src="https://github.com/user-attachments/assets/30c2c573-da8f-481d-9989-57e5bf48564e" />
+<img width="1890" height="742" alt="Screenshot 2026-12-02 205822" src="https://github.com/user-attachments/assets/3956defc-1191-41d8-9ccc-1a2d8da27c47" />
+<img width="1894" height="831" alt="Screenshot 2026-12-02 205756" src="https://github.com/user-attachments/assets/7b3ef94b-c1b1-46f2-92d8-bd5a56e6b34e" />
+
+
 ---
 
 ## Quick start (Windows, macOS or Linux)
