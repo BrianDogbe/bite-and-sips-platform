@@ -8,6 +8,7 @@
 @import 'tailwindcss/theme.css' layer(theme);
 @import './base.css' layer(base);
 @import './overrides.css' layer(overrides);
+@import './shop.css' layer(overrides);
 @import 'tailwindcss/utilities.css' layer(utilities);
 
 /* Brand tokens as Tailwind colours, reading the existing CSS variables (bg-sage, text-charcoal, border-line …). */
@@ -17,6 +18,7 @@
   --color-sage: var(--sage);
   --color-sage-hover: var(--sage-hover);
   --color-sage-deep: var(--sage-deep);
+  --color-sage-light: var(--sage-light);
   --color-sage-tint: var(--sage-tint);
   --color-charcoal: var(--charcoal);
   --color-charcoal-2: var(--charcoal-2);
@@ -36,6 +38,13 @@
   @keyframes marquee-scroll {
     to {
       transform: translateX(-100%);
+    }
+  }
+  /* Footer wordmark: the hatched shadow drifts a few pixels, very slowly. */
+  --animate-hatch-drift: hatch-drift 9s ease-in-out infinite alternate;
+  @keyframes hatch-drift {
+    to {
+      transform: translate(4px, 3px);
     }
   }
 }

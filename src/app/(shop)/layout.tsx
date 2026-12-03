@@ -10,12 +10,15 @@ export default async function ShopLayout({ children }: { children: React.ReactNo
   const r = sf.restaurant;
   return (
     <CartProvider>
-      <a href="#main" className="skip-link">
-        Skip to content
-      </a>
-      <ShopHeader name={r.name} />
-      <main id="main">{children}</main>
-      <ShopFooter sf={sf} menu={menu} />
+      {/* `shop` scopes the customer-site look (type, rounded buttons and cards) so staff screens keep theirs. */}
+      <div className="shop">
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
+        <ShopHeader name={r.name} />
+        <main id="main">{children}</main>
+        <ShopFooter sf={sf} menu={menu} />
+      </div>
     </CartProvider>
   );
 }

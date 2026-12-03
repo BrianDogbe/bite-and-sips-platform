@@ -10,6 +10,7 @@
 
   /* Derived shades (kept to a minimum) */
   --sage-hover: #566656; /* hover / active on sage fills */
+  --sage-light: #a9baa9; /* sage as small text on charcoal (6.85:1) */
   --sage-deep: #4f5e4f; /* small active labels and icons (AA on ivory, oat and tints) */
   --sage-tint: #e7ebe4; /* selected or soft sage surfaces */
   --sage-line: #cfd6cc; /* border on a sage tint */

@@ -1,60 +1,58 @@
+import { SocialIcon } from './SocialIcon';
 import Link from 'next/link';
-import { BrandMark } from '../BrandMark';
 import { HoursSummary } from './HoursList';
 import type { getStorefront, getMenuForStorefront } from '@/server/storefront';
 
 type Storefront = Awaited<ReturnType<typeof getStorefront>>;
 type Menu = Awaited<ReturnType<typeof getMenuForStorefront>>;
 
-const inner = 'w-full px-[clamp(20px,5vw,80px)]';
+const inner = 'mx-auto w-full max-w-[var(--maxw)] px-[var(--gutter)]';
 const para = 'm-0 mb-3.5 leading-[1.6] text-on-dark-muted';
-const h3 =
-  "mb-[30px] mt-0 font-[family-name:var(--font-body)] text-[1.15rem] font-extrabold text-white after:mt-2 after:block after:h-[3px] after:w-11 after:bg-[repeating-linear-gradient(90deg,var(--terracotta)_0_12px,transparent_12px_16px)] after:content-['']";
+const h3 = 'mb-5 mt-0 font-[family-name:var(--font-body)] text-[0.8rem] font-extrabold uppercase tracking-[0.14em] text-white';
 const list = 'm-0 grid list-none gap-1 p-0';
 const contactList = 'm-0 grid list-none gap-3.5 p-0';
 const link =
-  "inline-flex min-h-11 items-center text-on-dark-muted no-underline hover:text-white before:mr-2.5 before:inline-block before:text-on-dark-muted before:content-['→'] hover:before:text-white";
+  'inline-flex min-h-11 items-center text-on-dark-muted no-underline hover:text-white hover:underline hover:underline-offset-4';
 const plain = 'text-on-dark-muted no-underline hover:text-white';
 const soc =
-  'grid size-11 place-items-center rounded-full bg-white text-[0.95rem] text-charcoal no-underline hover:bg-oat hover:text-charcoal';
+  'grid size-11 place-items-center rounded-full bg-white text-[0.95rem] text-charcoal no-underline hover:bg-oat hover:text-charcoal focus-visible:rounded-full focus-visible:shadow-[0_0_0_3px_var(--charcoal),0_0_0_5px_var(--white)]';
 const ico = 'grid size-9 flex-none place-items-center rounded-full bg-sage text-white';
 
 export function ShopFooter({ sf, menu }: { sf: Storefront; menu: Menu }) {
   const r = sf.restaurant;
   return (
-    <footer className="bg-charcoal pt-[clamp(72px,9vw,120px)] text-on-dark-muted">
+    <footer className="bg-charcoal pt-[clamp(64px,8vw,104px)] text-on-dark-muted">
 
         <div className={inner}>
           <div className="grid grid-cols-1 gap-[clamp(40px,5vw,80px)] pb-[clamp(56px,7vw,96px)] min-[561px]:grid-cols-2 min-[1001px]:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
             <div>
-              <div className="mb-5 flex items-center gap-2.5 font-[family-name:var(--font-display)] text-[2.3rem] text-white">
-                <BrandMark light /> <span>{r.name}</span>
-              </div>
+              <p className="m-0 mb-2 font-[family-name:var(--font-display)] text-[1.9rem] leading-[1.1] text-white">{r.name}</p>
               <p className={para}>{r.tagline || 'Good food. Good mood.'}</p>
               <p className={`${para} max-w-[34ch] text-[0.92rem]`}>Sandwiches, shawarma, salads, combos and drinks, made fresh. Order for pickup or delivery.</p>
               <div className="mt-6 flex gap-3">
                 {r.social.instagram && (
                   <a href={r.social.instagram} className={soc} rel="noopener noreferrer" target="_blank" aria-label="Instagram">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                      <rect x="3" y="3" width="18" height="18" rx="5" />
-                      <circle cx="12" cy="12" r="4" />
-                      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
-                    </svg>
+                    <SocialIcon brand="instagram" />
                   </a>
                 )}
                 {r.social.facebook && (
                   <a href={r.social.facebook} className={soc} rel="noopener noreferrer" target="_blank" aria-label="Facebook">
-                    <b aria-hidden="true">f</b>
+                    <SocialIcon brand="facebook" />
                   </a>
                 )}
                 {r.social.tiktok && (
                   <a href={r.social.tiktok} className={soc} rel="noopener noreferrer" target="_blank" aria-label="TikTok">
-                    <b aria-hidden="true">♪</b>
+                    <SocialIcon brand="tiktok" />
+                  </a>
+                )}
+                {r.social.x && (
+                  <a href={r.social.x} className={soc} rel="noopener noreferrer" target="_blank" aria-label="X">
+                    <SocialIcon brand="x" />
                   </a>
                 )}
                 {r.whatsapp && (
                   <a className={soc} href={`https://wa.me/${r.whatsapp.replace(/[^\d]/g, '')}`} rel="noopener noreferrer" target="_blank" aria-label="WhatsApp">
-                    <b aria-hidden="true">W</b>
+                    <SocialIcon brand="whatsapp" />
                   </a>
                 )}
               </div>
@@ -129,12 +127,9 @@ export function ShopFooter({ sf, menu }: { sf: Storefront; menu: Menu }) {
             </div>
           </div>
         </div>
-        <div className="bg-[var(--charcoal-2)] py-[26px] text-[0.9rem]">
-          <div className={`${inner} flex flex-wrap items-center justify-between gap-x-6 gap-y-3`}>
-            <span>
-              © {new Date().getFullYear()} {r.name}. All rights reserved.
-            </span>
-          </div>
+        <div className={`${inner} flex flex-wrap justify-between gap-3 border-t border-[rgba(255,255,255,0.14)] py-6 text-[0.9rem]`}>
+          <p className="m-0">© {new Date().getFullYear()} {r.name}. All rights reserved.</p>
+          <Link className={plain} href="/policies">Terms, privacy and refunds</Link>
         </div>
     </footer>
   );

@@ -6,6 +6,7 @@ import { loadSchedule, hoursSummary, availableSlots } from './scheduling';
 import { activePaymentProvider } from './payments/provider';
 import { listZones } from './zones';
 import { sql } from './db';
+import { stockPhotoFor } from './photos';
 
 /** Public, customer-safe storefront data (no secrets, no internal config). */
 export const getStorefront = cache(async () => {
@@ -64,7 +65,13 @@ export type Storefront = Awaited<ReturnType<typeof getStorefront>>;
 
 export async function getMenuForStorefront() {
   const [menu, best] = await Promise.all([publicMenu(), bestsellerIds()]);
-  return { ...menu, bestsellerIds: best };
+  // Dishes without their own photo borrow a stock photo (when one is in public/brand/stock/) until the owner adds a real one.
+  const items = menu.items.map((i) => {
+    if (i.imageUrl) return i;
+    const stock = stockPhotoFor(i.name);
+    return stock ? { ...i, imageUrl: stock, imageAlt: i.imageAlt ?? i.name } : i;
+  });
+  return { ...menu, items, bestsellerIds: best };
 }
 
 export async function earliestSlot(kind: 'pickup' | 'delivery') {

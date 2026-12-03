@@ -1,0 +1,50 @@
+/*
+ * Customer site look ("Fresh Market"): Fraunces display type, pill buttons, softly rounded cards and fields.
+ * Everything is scoped to `.shop` (the customer layout wrapper), so the admin, kitchen and rider screens keep their
+ * own look. Loaded in the overrides layer: it beats the shared component classes, and utilities still win.
+ */
+.shop {
+  --font-display: var(--font-fraunces), Georgia, 'Times New Roman', serif;
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --maxw: 1280px;
+}
+
+.shop h1,
+.shop h2 {
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.shop h3 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Buttons are pills; the primary one is sage with white text (4.8:1). */
+.shop .btn {
+  border-radius: 999px;
+  font-weight: 800;
+}
+.shop .btn.lg {
+  padding-inline: 28px;
+}
+
+/* Fields: soft corners, a lighter border. */
+.shop .input,
+.shop .select {
+  border-radius: 14px;
+  border-width: 1px;
+  min-height: 48px;
+}
+.shop .textarea {
+  border-radius: 16px;
+  border-width: 1px;
+}
+
+.shop .panel {
+  border-radius: 24px;
+}
+.shop .alert {
+  border-radius: 16px;
+}

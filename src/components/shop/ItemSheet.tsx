@@ -120,7 +120,7 @@ export function ItemSheet({
   return (
     <dialog ref={ref} className={DIALOG} onClose={onClose} aria-labelledby="sheet-title" onClick={(e) => e.target === ref.current && ref.current?.close()}>
       <div className="flex max-h-[inherit] flex-col" style={{ position: 'relative' }}>
-        <button type="button" className="absolute right-3 top-3 z-[2] grid size-10 cursor-pointer place-items-center rounded-full border-0 bg-[rgba(255,255,255,0.92)]" onClick={() => ref.current?.close()} aria-label="Close">
+        <button type="button" className="absolute right-3 top-3 z-[2] grid size-11 cursor-pointer place-items-center rounded-full border-0 bg-ivory shadow-[var(--shadow-1)]" onClick={() => ref.current?.close()} aria-label="Close">
           <Icon name="x" />
         </button>
         <div className="overflow-y-auto px-5 pb-4 pt-0">
@@ -131,7 +131,7 @@ export function ItemSheet({
           ) : (
             <div style={{ height: 56 }} />
           )}
-          <h2 id="sheet-title" style={{ marginBottom: 6 }}>
+          <h2 id="sheet-title" className="text-[length:clamp(1.8rem,5vw,2.2rem)]" style={{ marginBottom: 6 }}>
             {item.name}
           </h2>
           {item.description && <p className="muted">{item.description}</p>}
@@ -226,7 +226,7 @@ export function ItemSheet({
                 <Icon name="check" /> {onReplace ? 'Updated' : 'Added'}
               </>
             ) : (
-              <>{onReplace ? 'Update' : 'Add'} for {formatGHS(unit * qty)}</>
+              <>{onReplace ? 'Update' : <>Add<span className="max-[420px]:hidden"> to order</span></>} · <span className="tabular-nums">{formatGHS(unit * qty)}</span></>
             )}
           </button>
         </div>

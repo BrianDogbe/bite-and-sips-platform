@@ -103,7 +103,7 @@ export default async function Overview() {
 
       <div className="grid [grid-template-columns:repeat(auto-fit,_minmax(230px,_1fr))] [gap:20px] [margin-bottom:24px]">
         {kpis.map((k) => (
-          <Link key={k.label} href={k.href} className={`flex items-start justify-between [gap:14px] [padding:22px_24px] [background:#fff] [border:1px_solid_var(--line)] [border-radius:16px] no-underline [color:inherit] [box-shadow:0_1px_2px_rgba(41,_45,_41,_0.04)] [transition:box-shadow_0.15s,_transform_0.15s] hover:[box-shadow:0_10px_24px_rgba(41,_45,_41,_0.1)] hover:[transform:translateY(-1px)] dash-kpi${k.tone ? ` ${k.tone}` : ''}`}>
+          <Link key={k.label} href={k.href} className={`flex items-start justify-between [gap:14px] [padding:22px_24px] [background:#fff] [border:1px_solid_var(--line)] [border-radius:16px] no-underline [color:inherit] [box-shadow:0_1px_2px_rgba(41,_45,_41,_0.04)] dash-kpi${k.tone ? ` ${k.tone}` : ''}`}>
             <div>
               <div className="[color:var(--muted)] [font-size:0.9rem] font-semibold">{k.label}</div>
               <div className="[font-size:1.9rem] font-extrabold [line-height:1.2] [margin:6px_0_4px] tabular-nums [.dash-kpi.danger_&]:[color:var(--danger)]">{k.value}</div>
@@ -232,7 +232,7 @@ export default async function Overview() {
           <div className={C_DASH_CARD_HEAD}><h2>Quick actions</h2></div>
           <div className="grid [gap:12px]">
             {visibleActions.map((a) => (
-              <Link key={a.href} href={a.href} className="flex items-center [gap:14px] [padding:14px_16px] [border:1px_solid_var(--line)] [border-radius:12px] [background:var(--ivory)] no-underline [color:inherit] hover:[border-color:var(--line-strong)] hover:[background:#fff] [&_>_span:last-child]:grid [&_>_span:last-child]:[gap:2px]">
+              <Link key={a.href} href={a.href} className="flex items-center [gap:14px] [padding:14px_16px] [border:1px_solid_var(--line)] [border-radius:12px] [background:var(--ivory)] no-underline [color:inherit] [&_>_span:last-child]:grid [&_>_span:last-child]:[gap:2px]">
                 <span className={`${C_DASH_ICO} sm`}><Icon name={a.icon} size={18} /></span>
                 <span>
                   <strong>{a.title}</strong>
